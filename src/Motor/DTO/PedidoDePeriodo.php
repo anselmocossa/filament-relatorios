@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\DTO;
+namespace Filament\Reports\Motor\DTO;
 
 /**
  * Pedido de filtro de data: o periodo escolhido e a coluna de data do dominio

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Models;
+namespace Filament\Reports\Models;
 
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\Concerns\DaEmpresa;
+use Filament\Reports\Acesso;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\Concerns\DaEmpresa;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;

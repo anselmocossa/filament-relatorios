@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Textos;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Textos;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Wizard\Step;

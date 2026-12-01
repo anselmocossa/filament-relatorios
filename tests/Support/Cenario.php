@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support;
+namespace Filament\Reports\Tests\Support;
 
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\RegistoDeDominios;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\RegistoDeDominios;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\PermissionRegistrar;
 
@@ -20,7 +20,7 @@ final class Cenario
     /** @param  list<string>  $permissoes */
     public static function conta(array $permissoes = ['ViewAny:Venda', 'View:CentroDeRelatorios', 'Gerir:Relatorio']): Utilizador
     {
-        config()->set('relatorios.dominios', [VendasDominio::class]);
+        config()->set('reports.dominios', [VendasDominio::class]);
         app(RegistoDeDominios::class)->esquecer();
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 

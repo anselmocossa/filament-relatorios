@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
-use Filament\Relatorios\Ligadores\CabecalhoDosDocumentos;
-use Filament\Relatorios\Ligadores\Empresa;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Ligadores\Empresa;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;

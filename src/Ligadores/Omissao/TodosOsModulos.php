@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
-use Filament\Relatorios\Ligadores\Modulos;
+use Filament\Reports\Ligadores\Modulos;
 use UnitEnum;
 
 /** Projecto sem modulos: todas as fontes estao ligadas. */

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores;
+namespace Filament\Reports\Ligadores;
 
 /**
  * A medida «Aprovacao»: se um aluno com estas notas fica aprovado. Sem esta

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Sql\Dialecto;
+use Filament\Reports\Sql\Dialecto;
 
 it('em Postgres trunca a data com DATE_TRUNC', function (): void {
     expect(Dialecto::truncarData('month', 'created_at', 'pgsql'))->toBe("DATE_TRUNC('month', created_at)")

@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos;
+namespace Filament\Reports\Servicos;
 
 use Barryvdh\DomPDF\Facade\Pdf;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Ligadores\CabecalhoDosDocumentos;
-use Filament\Relatorios\Ligadores\Ficheiros;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\ResolucaoDePeriodos;
-use Filament\Relatorios\Servicos\DTO\BlocoDesenhavel;
-use Filament\Relatorios\Servicos\Exportacao\LivroDeRelatorio;
-use Filament\Relatorios\Servicos\Graficos\ImagemDoGrafico;
-use Filament\Relatorios\Tempo;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Ligadores\Ficheiros;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\ResolucaoDePeriodos;
+use Filament\Reports\Servicos\DTO\BlocoDesenhavel;
+use Filament\Reports\Servicos\Exportacao\LivroDeRelatorio;
+use Filament\Reports\Servicos\Graficos\ImagemDoGrafico;
+use Filament\Reports\Tempo;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Excel as FormatoExcel;
 use Maatwebsite\Excel\Facades\Excel;
@@ -67,7 +67,7 @@ final class ServicoDeExportacao
         $cabecalho = app(CabecalhoDosDocumentos::class);
         $blocos = $this->comImagensDosGraficos($this->blocos($relatorio, $corrida), $relatorio);
 
-        $pdf = Pdf::loadView('relatorios::pdf.relatorio', [
+        $pdf = Pdf::loadView('reports::pdf.relatorio', [
             'empresa' => [
                 'nome' => $cabecalho->nome($empresa),
                 'subtitulo' => $cabecalho->subtitulo($empresa),

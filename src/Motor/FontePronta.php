@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 /**
  * Fonte que o assistente nao constroi: a empresa recebe o relatorio ja feito

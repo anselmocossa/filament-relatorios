@@ -1,8 +1,42 @@
 # Changelog
 
-All notable changes to `filament-relatorios` are documented in this file, in the
+All notable changes to `filament-reports` are documented in this file, in the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
 [Semantic Versioning](https://semver.org/).
+
+## [0.3.0] - 2026-12-01
+
+The package is renamed to English. This is a breaking release: update the names below.
+
+### Changed
+- Package `anselmocossa/filament-relatorios` is now `anselmocossa/filament-reports`, and the
+  GitHub repository is `anselmocossa/filament-reports`.
+- Namespace `Filament\Relatorios` is now `Filament\Reports`.
+- `RelatoriosPlugin` is now `ReportsPlugin` (plugin id `reports`), and `RelatoriosServiceProvider`
+  is now `ReportsServiceProvider`.
+- Config file `config/relatorios.php` is now `config/reports.php` (keys under `reports.*`), and the
+  default export folder is `reports`.
+- Publish tags `relatorios-config` and `relatorios-migrations` are now `reports-config` and
+  `reports-migrations`; views are under the `reports::` namespace.
+- Commands `relatorios:correr-agendamentos` and `relatorios:podar-corridas` are now
+  `reports:run-schedules` and `reports:prune-runs`.
+- Routes move from `/relatorios` to `/reports`: the wizard is at `/reports/wizard`, the settings at
+  `/reports/settings` and the saved-reports resource at `/saved-reports`.
+- Test environment variables are now `REPORTS_TEST_*`, with the `reports_plugin_test` database.
+
+### Unchanged
+- Database tables, migrations, permission names and the Portuguese interface stay the same, so
+  existing reports, runs and schedules keep working after the upgrade.
+
+### Upgrading from 0.2
+1. `composer remove anselmocossa/filament-relatorios` and
+   `composer require anselmocossa/filament-reports`.
+2. Replace `Filament\Relatorios` with `Filament\Reports` and `RelatoriosPlugin` with
+   `ReportsPlugin` in your code.
+3. Rename `config/relatorios.php` to `config/reports.php`. If you relied on the old export folder,
+   set `'pasta' => 'relatorios'`.
+4. Update the scheduled commands to `reports:run-schedules` and `reports:prune-runs`.
+5. Update links or bookmarks that point to `/relatorios`.
 
 ## [0.2.1] - 2026-12-01
 
@@ -104,7 +138,8 @@ Tried on a second project (the Filament demo: SQLite, Filament 5.6, Laravel 12).
   defined": in the preview the columns are chosen in the form and the table has no manager; the
   saved report keeps it.
 
-[0.2.1]: https://github.com/anselmocossa/filament-relatorios/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/anselmocossa/filament-relatorios/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/anselmocossa/filament-relatorios/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/anselmocossa/filament-relatorios/releases/tag/v0.1.0
+[0.3.0]: https://github.com/anselmocossa/filament-reports/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/anselmocossa/filament-reports/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/anselmocossa/filament-reports/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/anselmocossa/filament-reports/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/anselmocossa/filament-reports/releases/tag/v0.1.0

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 use Filament\QueryBuilder\Forms\Components\RuleBuilder;
 use Filament\QueryBuilder\Models\Scopes\QueryBuilderScope;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
-use Filament\Relatorios\Motor\DTO\PedidoDePeriodo;
-use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
-use Filament\Relatorios\Motor\Excepcoes\PeriodoPorResponder;
-use Filament\Relatorios\Sql\Dialecto;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\PedidoDeConsulta;
+use Filament\Reports\Motor\DTO\PedidoDePeriodo;
+use Filament\Reports\Motor\Excepcoes\ConsultaInvalida;
+use Filament\Reports\Motor\Excepcoes\PeriodoPorResponder;
+use Filament\Reports\Sql\Dialecto;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 

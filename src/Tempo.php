@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios;
+namespace Filament\Reports;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -12,7 +12,7 @@ final class Tempo
 {
     public static function fuso(): string
     {
-        return (string) (config('relatorios.fuso') ?: config('app.timezone'));
+        return (string) (config('reports.fuso') ?: config('app.timezone'));
     }
 
     public static function agora(): CarbonImmutable

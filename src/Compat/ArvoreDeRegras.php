@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Compat;
+namespace Filament\Reports\Compat;
 
 use Filament\QueryBuilder\Forms\Components\RuleBuilder;
-use Filament\Relatorios\Motor\MotorDeConsulta;
+use Filament\Reports\Motor\MotorDeConsulta;
 
 /**
  * O construtor de regras dos filtros com os tectos do motor no ecra.

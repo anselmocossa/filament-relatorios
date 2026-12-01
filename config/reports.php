@@ -6,7 +6,7 @@ return [
 
     /*
     | As fontes de dados: classes que implementam
-    | Filament\Relatorios\Motor\DefinicaoDeDominio. Cada uma declara as
+    | Filament\Reports\Motor\DefinicaoDeDominio. Cada uma declara as
     | dimensoes, as metricas, as relacoes e a consulta base, e aparece sozinha
     | no assistente.
     */
@@ -44,7 +44,7 @@ return [
 
     /*
     | Os ligadores: o que o centro pergunta ao projecto. Cada chave e o nome do
-    | contrato em Filament\Relatorios\Ligadores; vazio usa a omissao do plugin.
+    | contrato em Filament\Reports\Ligadores; vazio usa a omissao do plugin.
     |
     |   Empresa                 empresa actual e isolamento (omissao: empresa unica)
     |   Modulos                 se o modulo de uma fonte esta ligado (omissao: todos)
@@ -90,7 +90,7 @@ return [
 
     'disco' => null,
 
-    'pasta' => 'relatorios',
+    'pasta' => 'reports',
 
     /* Palavras que mudam de projecto para projecto. */
 

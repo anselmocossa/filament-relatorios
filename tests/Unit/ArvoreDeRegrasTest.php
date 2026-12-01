@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Filament\QueryBuilder\Forms\Components\RuleBuilder;
-use Filament\Relatorios\Compat\ArvoreDeRegras;
-use Filament\Relatorios\Motor\MotorDeConsulta;
+use Filament\Reports\Compat\ArvoreDeRegras;
+use Filament\Reports\Motor\MotorDeConsulta;
 
 it('da o construtor de regras e poe os tectos do motor quando o Filament os tem', function (): void {
     $regras = ArvoreDeRegras::make('filtros');

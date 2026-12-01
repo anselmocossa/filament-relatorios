@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos\DTO;
+namespace Filament\Reports\Servicos\DTO;
 
-use Filament\Relatorios\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
 
 /**
  * Poe as DUAS origens de um bloco na mesma forma: um bloco ja gravado (a

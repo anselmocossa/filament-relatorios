@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\DTO;
+namespace Filament\Reports\Motor\DTO;
 
 /**
  * Uma relacao navegavel de um dominio: alimenta o RelationshipConstraint do

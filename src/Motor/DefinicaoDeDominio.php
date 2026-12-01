@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 use Filament\QueryBuilder\Constraints\Constraint;
-use Filament\Relatorios\Motor\DTO\ColunaDeData;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\RelacaoDeRelatorio;
+use Filament\Reports\Motor\DTO\ColunaDeData;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\RelacaoDeRelatorio;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 

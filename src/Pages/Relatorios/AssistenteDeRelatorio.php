@@ -2,39 +2,39 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios;
+namespace Filament\Reports\Pages\Relatorios;
 
 use Filament\Actions\Action;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\AgregadosDoBloco;
-use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\FontePronta;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Motor\ResolucaoDePeriodos;
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoBlocos;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoDatas;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoDetalhe;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoFiltros;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoGeral;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoPreVisualizacao;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\ConstroiPassoResumo;
-use Filament\Relatorios\Pages\Relatorios\Assistente\Concerns\GravaRelatorio;
-use Filament\Relatorios\Widgets\GraficoDoRelatorio;
-use Filament\Relatorios\Widgets\IndicadorDoRelatorio;
-use Filament\Relatorios\Widgets\TabelaDoRelatorio;
+use Filament\Reports\Acesso;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\AgregadosDoBloco;
+use Filament\Reports\Motor\Automatica\FonteAutomatica;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\FontePronta;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Motor\ResolucaoDePeriodos;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoBlocos;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoDatas;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoDetalhe;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoFiltros;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoGeral;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoPreVisualizacao;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\ConstroiPassoResumo;
+use Filament\Reports\Pages\Relatorios\Assistente\Concerns\GravaRelatorio;
+use Filament\Reports\Widgets\GraficoDoRelatorio;
+use Filament\Reports\Widgets\IndicadorDoRelatorio;
+use Filament\Reports\Widgets\TabelaDoRelatorio;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Wizard;
 use Filament\Schemas\Schema;
@@ -48,7 +48,7 @@ use Illuminate\Contracts\Support\Htmlable;
  * normais e as pre-visualizacoes embutem os widgets por Livewire, nunca uma
  * tabela do Filament.
  *
- * Rota /admin/relatorios/assistente/{relatorio?}: cria sem parametro, edita
+ * Rota /admin/reports/wizard/{relatorio?}: cria sem parametro, edita
  * com o id. Sem entrada propria no menu, chega-se pelo centro.
  *
  * Os passos vivem um por ficheiro em Assistente/Concerns; os metodos que mais
@@ -66,7 +66,7 @@ class AssistenteDeRelatorio extends Page implements HasForms
     use GravaRelatorio;
     use InteractsWithForms;
 
-    protected static ?string $slug = 'relatorios/assistente/{relatorio?}';
+    protected static ?string $slug = 'reports/wizard/{relatorio?}';
 
     protected static bool $shouldRegisterNavigation = false;
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
 use BackedEnum;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Motor\DTO\RotuloDeRelacao;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Motor\DTO\RotuloDeRelacao;
 use Filament\Support\Contracts\HasLabel;
 use Filament\Tables\Columns\Column;
 use Illuminate\Contracts\Support\Htmlable;

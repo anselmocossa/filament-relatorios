@@ -16,9 +16,9 @@ Please do not open a public issue, discussion or pull request for a security pro
 Report it in one of two ways:
 
 1. **GitHub private vulnerability reporting (preferred):** open
-   [a draft advisory](https://github.com/anselmocossa/filament-relatorios/security/advisories/new).
+   [a draft advisory](https://github.com/anselmocossa/filament-reports/security/advisories/new).
    Only the maintainer sees it, the fix is prepared in a private fork, and you are credited on the published advisory.
-2. **E-mail:** anselmokossa.apk@gmail.com, with `[filament-relatorios]` in the subject.
+2. **E-mail:** anselmokossa.apk@gmail.com, with `[filament-reports]` in the subject.
 
 Please include:
 
@@ -67,4 +67,4 @@ Not vulnerabilities, but worth checking in production:
 - Review `colunas_escondidas` for personal or financial fields (tax numbers, salaries, tokens) before turning automatic sources on, and use `modelos.excluir` for screens that should never be a source.
 - Make sure each resource's `canViewAny()` and `getEloquentQuery()` express who may see what, since automatic sources follow them.
 - Store exports on a private disk, not on a public one.
-- Keep the `relatorios:podar-corridas` command scheduled, so old exports do not pile up.
+- Keep the `reports:prune-runs` command scheduled, so old exports do not pile up.

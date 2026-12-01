@@ -2,34 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios;
+namespace Filament\Reports;
 
-use Filament\Relatorios\Console\CorrerAgendamentosDeRelatorios;
-use Filament\Relatorios\Console\PodarCorridasDeRelatorios;
-use Filament\Relatorios\Ligadores\CabecalhoDosDocumentos;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Ficheiros;
-use Filament\Relatorios\Ligadores\Modulos;
-use Filament\Relatorios\Ligadores\Omissao\CabecalhoSimples;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Ligadores\Omissao\FicheirosNoDisco;
-use Filament\Relatorios\Ligadores\Omissao\SemPeriodosProprios;
-use Filament\Relatorios\Ligadores\Omissao\SemRegraDeAprovacao;
-use Filament\Relatorios\Ligadores\Omissao\TodosOsModulos;
-use Filament\Relatorios\Ligadores\Periodos;
-use Filament\Relatorios\Ligadores\RegraDeAprovacao;
-use Filament\Relatorios\Motor\Automatica\ClassificadorDeColunas;
-use Filament\Relatorios\Motor\Automatica\DefinicoesDaFonte;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\Automatica\LeitorDoRecurso;
+use Filament\Reports\Console\CorrerAgendamentosDeRelatorios;
+use Filament\Reports\Console\PodarCorridasDeRelatorios;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Ficheiros;
+use Filament\Reports\Ligadores\Modulos;
+use Filament\Reports\Ligadores\Omissao\CabecalhoSimples;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Ligadores\Omissao\FicheirosNoDisco;
+use Filament\Reports\Ligadores\Omissao\SemPeriodosProprios;
+use Filament\Reports\Ligadores\Omissao\SemRegraDeAprovacao;
+use Filament\Reports\Ligadores\Omissao\TodosOsModulos;
+use Filament\Reports\Ligadores\Periodos;
+use Filament\Reports\Ligadores\RegraDeAprovacao;
+use Filament\Reports\Motor\Automatica\ClassificadorDeColunas;
+use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class RelatoriosServiceProvider extends PackageServiceProvider
+class ReportsServiceProvider extends PackageServiceProvider
 {
-    public static string $name = 'relatorios';
+    public static string $name = 'reports';
 
-    /** Contrato => omissao. O projecto troca-os em config('relatorios.ligadores'). */
+    /** Contrato => omissao. O projecto troca-os em config('reports.ligadores'). */
     public const LIGADORES = [
         Empresa::class => EmpresaUnica::class,
         Modulos::class => TodosOsModulos::class,
@@ -61,7 +61,7 @@ class RelatoriosServiceProvider extends PackageServiceProvider
     {
         foreach (self::LIGADORES as $contrato => $omissao) {
             $this->app->singleton($contrato, function ($app) use ($contrato, $omissao) {
-                $classe = config('relatorios.ligadores.'.class_basename($contrato)) ?: $omissao;
+                $classe = config('reports.ligadores.'.class_basename($contrato)) ?: $omissao;
 
                 return $app->make($classe);
             });

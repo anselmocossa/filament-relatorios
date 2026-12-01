@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Ver;
+namespace Filament\Reports\Pages\Relatorios\Ver;
 
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\VerRelatorio;
-use Filament\Relatorios\Servicos\DesenhadorDeBlocos;
-use Filament\Relatorios\Servicos\DTO\BlocoDesenhavel;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Pages\Relatorios\VerRelatorio;
+use Filament\Reports\Servicos\DesenhadorDeBlocos;
+use Filament\Reports\Servicos\DTO\BlocoDesenhavel;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;

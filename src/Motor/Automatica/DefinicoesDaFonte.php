@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Models\DefinicaoDeRelatorios;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Models\DefinicaoDeRelatorios;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Schema;
 
@@ -28,7 +28,7 @@ final class DefinicoesDaFonte
     /** O interruptor do programador, para todas as empresas. */
     public function ligadaPeloProgramador(): bool
     {
-        return (bool) config('relatorios.fonte_automatica.ligada', true);
+        return (bool) config('reports.fonte_automatica.ligada', true);
     }
 
     public function ligada(): bool

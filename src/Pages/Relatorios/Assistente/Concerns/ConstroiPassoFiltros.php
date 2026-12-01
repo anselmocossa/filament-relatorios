@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
-use Filament\Relatorios\Compat\ArvoreDeRegras;
+use Filament\Reports\Compat\ArvoreDeRegras;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard\Step;

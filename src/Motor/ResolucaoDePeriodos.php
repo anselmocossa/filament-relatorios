@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 use Carbon\CarbonImmutable;
-use Filament\Relatorios\Ligadores\Periodos;
-use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
+use Filament\Reports\Ligadores\Periodos;
+use Filament\Reports\Motor\Excepcoes\ConsultaInvalida;
 
 /**
  * Resolve o periodo escolhido num intervalo [inicio, fim], sempre em UTC, que

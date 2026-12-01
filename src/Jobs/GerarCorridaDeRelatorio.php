@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Jobs;
+namespace Filament\Reports\Jobs;
 
-use Filament\Relatorios\Servicos\ServicoDeCorridas;
+use Filament\Reports\Servicos\ServicoDeCorridas;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

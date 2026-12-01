@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\Excepcoes\ConsultaInvalida;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\ParsedExpression;
 use Symfony\Component\ExpressionLanguage\SyntaxError;

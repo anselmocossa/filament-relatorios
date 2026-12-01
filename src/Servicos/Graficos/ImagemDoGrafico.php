@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos\Graficos;
+namespace Filament\Reports\Servicos\Graficos;
 
 use Dompdf\Dompdf;
 use RuntimeException;
@@ -763,7 +763,7 @@ class ImagemDoGrafico
      */
     public static function letra(): string
     {
-        $configurada = (string) config('relatorios.letra_dos_graficos');
+        $configurada = (string) config('reports.letra_dos_graficos');
 
         if ($configurada !== '') {
             return $configurada;

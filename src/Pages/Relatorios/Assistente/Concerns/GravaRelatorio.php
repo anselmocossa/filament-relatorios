@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 

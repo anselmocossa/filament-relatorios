@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos;
+namespace Filament\Reports\Servicos;
 
-use Filament\Relatorios\Jobs\GerarCorridaDeRelatorio;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Textos;
+use Filament\Reports\Jobs\GerarCorridaDeRelatorio;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Textos;
 use Illuminate\Support\Facades\Auth;
 use Throwable;
 

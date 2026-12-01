@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Motor\Automatica\DefinicoesDaFonte;
-use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\Automatica\LeitorDoRecurso;
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
-use Filament\Relatorios\Motor\Excepcoes\SemAcessoAoDominio;
-use Filament\Relatorios\Motor\MotorDeConsulta;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTeste;
-use Filament\Relatorios\Tests\Support\Automatica\Encomenda;
-use Filament\Relatorios\Tests\Support\Automatica\EncomendaResource;
-use Filament\Relatorios\Tests\Support\Automatica\RecursoQueRebenta;
-use Filament\Relatorios\Tests\Support\Cenario;
-use Filament\Relatorios\Tests\Support\DuasEmpresas;
-use Filament\Relatorios\Tests\Support\Venda;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
+use Filament\Reports\Motor\Automatica\FonteAutomatica;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\PedidoDeConsulta;
+use Filament\Reports\Motor\Excepcoes\SemAcessoAoDominio;
+use Filament\Reports\Motor\MotorDeConsulta;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Tests\Support\Automatica\ClienteDeTeste;
+use Filament\Reports\Tests\Support\Automatica\Encomenda;
+use Filament\Reports\Tests\Support\Automatica\EncomendaResource;
+use Filament\Reports\Tests\Support\Automatica\RecursoQueRebenta;
+use Filament\Reports\Tests\Support\Cenario;
+use Filament\Reports\Tests\Support\DuasEmpresas;
+use Filament\Reports\Tests\Support\Venda;
 use Illuminate\Support\Facades\Schema;
 
 /** @return list<string> */
@@ -32,7 +32,7 @@ function chavesAutomaticas(): array
 }
 
 it('cada ecra do painel com lista e uma fonte, menos os do proprio plugin', function (): void {
-    config()->set('relatorios.dominios', []);
+    config()->set('reports.dominios', []);
 
     expect(chavesAutomaticas())->toBe(['auto:encomendas', 'auto:cliente-de-testes', 'auto:vendas']);
 });
@@ -45,26 +45,26 @@ it('a fonte declarada do mesmo modelo ganha a automatica', function (): void {
 });
 
 it('ligada a false no config: nenhuma fonte automatica', function (): void {
-    config()->set('relatorios.dominios', []);
-    config()->set('relatorios.fonte_automatica.ligada', false);
+    config()->set('reports.dominios', []);
+    config()->set('reports.fonte_automatica.ligada', false);
 
     expect(chavesAutomaticas())->toBe([]);
 });
 
 it('o tecto do config: incluir so uns modelos e excluir outros', function (): void {
-    config()->set('relatorios.dominios', []);
-    config()->set('relatorios.fonte_automatica.modelos.incluir', [Encomenda::class, ClienteDeTeste::class]);
+    config()->set('reports.dominios', []);
+    config()->set('reports.fonte_automatica.modelos.incluir', [Encomenda::class, ClienteDeTeste::class]);
 
     expect(chavesAutomaticas())->toBe(['auto:encomendas', 'auto:cliente-de-testes']);
 
-    config()->set('relatorios.fonte_automatica.modelos.excluir', [ClienteDeTeste::class]);
+    config()->set('reports.fonte_automatica.modelos.excluir', [ClienteDeTeste::class]);
 
     expect(chavesAutomaticas())->toBe(['auto:encomendas']);
 });
 
 it('as colunas escondidas no config nunca saem', function (): void {
-    config()->set('relatorios.dominios', []);
-    config()->set('relatorios.fonte_automatica.colunas_escondidas', ['*' => ['notas'], Encomenda::class => ['canal', 'cliente.nome']]);
+    config()->set('reports.dominios', []);
+    config()->set('reports.fonte_automatica.colunas_escondidas', ['*' => ['notas'], Encomenda::class => ['canal', 'cliente.nome']]);
 
     $nomes = collect(app(FontesAutomaticas::class)->encontrar('auto:encomendas')->colunas())->pluck('nome')->all();
 
@@ -100,7 +100,7 @@ it('os filtros do relatorio correm sobre as colunas do ecra', function (): void 
 
 it('numa casa com varias empresas a fonte so le as linhas da empresa pedida', function (): void {
     app()->instance(Empresa::class, new DuasEmpresas);
-    config()->set('relatorios.dominios', []);
+    config()->set('reports.dominios', []);
 
     foreach ([[DuasEmpresas::A, 100], [DuasEmpresas::A, 50], [DuasEmpresas::B, 999]] as [$empresa, $valor]) {
         Venda::query()->create(['tenant_id' => $empresa, 'loja' => 'Baixa', 'valor' => $valor, 'quantidade' => 1, 'vendida_em' => '2026-11-10 10:00']);
@@ -119,7 +119,7 @@ it('exigir recusa a fonte automatica a quem nao abre o ecra e a fonte desligada'
 
     expect($registo->exigir('auto:encomendas', $com))->toBeInstanceOf(FonteAutomatica::class);
 
-    config()->set('relatorios.fonte_automatica.ligada', false);
+    config()->set('reports.fonte_automatica.ligada', false);
     $registo->esquecer();
 
     expect(fn () => $registo->exigir('auto:encomendas', $com))->toThrow(SemAcessoAoDominio::class);
@@ -127,7 +127,7 @@ it('exigir recusa a fonte automatica a quem nao abre o ecra e a fonte desligada'
 
 it('a empresa desliga a fonte, desliga ecras e esconde colunas, so para ela', function (): void {
     app()->instance(Empresa::class, $empresas = new DuasEmpresas);
-    config()->set('relatorios.dominios', []);
+    config()->set('reports.dominios', []);
     $definicoes = app(DefinicoesDaFonte::class);
 
     $definicoes->gravar(true, ['auto:cliente-de-testes'], ['auto:encomendas' => ['canal', 'cliente.nome']]);
@@ -153,9 +153,9 @@ it('a empresa desliga a fonte, desliga ecras e esconde colunas, so para ela', fu
 });
 
 it('a empresa nunca passa o tecto do programador', function (): void {
-    config()->set('relatorios.dominios', []);
-    config()->set('relatorios.fonte_automatica.modelos.excluir', [ClienteDeTeste::class]);
-    config()->set('relatorios.fonte_automatica.colunas_escondidas', [Encomenda::class => ['notas']]);
+    config()->set('reports.dominios', []);
+    config()->set('reports.fonte_automatica.modelos.excluir', [ClienteDeTeste::class]);
+    config()->set('reports.fonte_automatica.colunas_escondidas', [Encomenda::class => ['notas']]);
 
     app(DefinicoesDaFonte::class)->gravar(true, [], []);
 
@@ -163,7 +163,7 @@ it('a empresa nunca passa o tecto do programador', function (): void {
         ->and(app(FontesAutomaticas::class)->candidatas()->map->chave()->all())->not->toContain('auto:cliente-de-testes')
         ->and(collect(app(FontesAutomaticas::class)->encontrar('auto:encomendas')->colunas())->pluck('nome')->all())->not->toContain('notas');
 
-    config()->set('relatorios.fonte_automatica.ligada', false);
+    config()->set('reports.fonte_automatica.ligada', false);
 
     expect(chavesAutomaticas())->toBe([])
         ->and(app(FontesAutomaticas::class)->candidatas())->toHaveCount(0)
@@ -171,7 +171,7 @@ it('a empresa nunca passa o tecto do programador', function (): void {
 });
 
 it('sem a tabela das definicoes vale so o config', function (): void {
-    config()->set('relatorios.dominios', []);
+    config()->set('reports.dominios', []);
     Schema::drop('definicoes_de_relatorios');
     app(DefinicoesDaFonte::class)->esquecer();
 

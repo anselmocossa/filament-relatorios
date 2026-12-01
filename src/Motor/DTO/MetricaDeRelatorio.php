@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\DTO;
+namespace Filament\Reports\Motor\DTO;
 
-use Filament\Relatorios\Ligadores\RegraDeAprovacao;
+use Filament\Reports\Ligadores\RegraDeAprovacao;
 
 /**
  * Um campo agregavel de um dominio: a "metrica" do assistente (soma, media,

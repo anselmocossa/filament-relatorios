@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Textos;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Textos;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;

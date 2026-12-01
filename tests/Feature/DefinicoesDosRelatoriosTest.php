@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Filament\Actions\Testing\TestAction;
-use Filament\Relatorios\Models\DefinicaoDeRelatorios;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\DefinicoesDosRelatorios;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Tests\Support\Cenario;
-use Filament\Relatorios\Tests\Support\Utilizador;
+use Filament\Reports\Models\DefinicaoDeRelatorios;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\DefinicoesDosRelatorios;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Tests\Support\Cenario;
+use Filament\Reports\Tests\Support\Utilizador;
 use Livewire\Livewire;
 
 function contaDasDefinicoes(): Utilizador
@@ -93,7 +93,7 @@ it('desligar o interruptor geral guarda as escolhas de cada ecra para quando se 
 });
 
 it('desligada pelo programador: o ecra explica e nao deixa ligar', function (): void {
-    config()->set('relatorios.fonte_automatica.ligada', false);
+    config()->set('reports.fonte_automatica.ligada', false);
     $this->actingAs(contaDasDefinicoes());
 
     Livewire::test(DefinicoesDosRelatorios::class)

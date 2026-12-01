@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Mail;
+namespace Filament\Reports\Mail;
 
-use Filament\Relatorios\Ligadores\Ficheiros;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
+use Filament\Reports\Ligadores\Ficheiros;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Attachment;
@@ -38,7 +38,7 @@ final class RelatorioAgendado extends Mailable
     public function content(): Content
     {
         return new Content(
-            markdown: 'relatorios::emails.agendado',
+            markdown: 'reports::emails.agendado',
             with: [
                 'relatorio' => $this->relatorio,
                 'corrida' => $this->corrida,

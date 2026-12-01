@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios;
+namespace Filament\Reports\Pages\Relatorios;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
@@ -14,22 +14,22 @@ use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Pages\PageConfiguration;
 use Filament\Panel;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\ResolucaoDePeriodos;
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\Relatorios\Concerns\AutorizaLinhaDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Concerns\CalculaGrelhaDeBlocos;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDeAgendamentos;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDeCorridas;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDoDetalhe;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDoDetalheDoBloco;
-use Filament\Relatorios\Servicos\ServicoDeCorridas;
-use Filament\Relatorios\Widgets\GraficoDoRelatorio;
-use Filament\Relatorios\Widgets\IndicadorDoRelatorio;
-use Filament\Relatorios\Widgets\TabelaDoRelatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\ResolucaoDePeriodos;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\Relatorios\Concerns\AutorizaLinhaDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Concerns\CalculaGrelhaDeBlocos;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDeAgendamentos;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDeCorridas;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDoDetalhe;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDoDetalheDoBloco;
+use Filament\Reports\Servicos\ServicoDeCorridas;
+use Filament\Reports\Widgets\GraficoDoRelatorio;
+use Filament\Reports\Widgets\IndicadorDoRelatorio;
+use Filament\Reports\Widgets\TabelaDoRelatorio;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\EmbeddedTable;
@@ -55,8 +55,8 @@ use Throwable;
  * nao existe ou nao e desta escola, 403 quando existe mas esta conta nao o
  * pode ver. Nunca se confia que o centro ja filtrou a lista.
  *
- * A rota limita o id a UUID: sem isso, /relatorios/assistente (a rota do
- * assistente, com parametro opcional) e /relatorios/{relatorio} tem os dois
+ * A rota limita o id a UUID: sem isso, /reports/wizard (a rota do
+ * assistente, com parametro opcional) e /reports/{relatorio} tem os dois
  * dois segmentos e colidiam por ordem de registo.
  */
 class VerRelatorio extends Page implements HasForms
@@ -65,7 +65,7 @@ class VerRelatorio extends Page implements HasForms
     use CalculaGrelhaDeBlocos;
     use InteractsWithForms;
 
-    protected static ?string $slug = 'relatorios/{relatorio}';
+    protected static ?string $slug = 'reports/{relatorio}';
 
     protected static bool $shouldRegisterNavigation = false;
 

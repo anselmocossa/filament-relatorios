@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios;
+namespace Filament\Reports;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\DefinicoesDosRelatorios;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Centro\TabelaDoCentro;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDeAgendamentos;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDeCorridas;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDoDetalhe;
-use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDoDetalheDoBloco;
-use Filament\Relatorios\Pages\Relatorios\VerRelatorio;
-use Filament\Relatorios\Resources\RelatorioResource;
-use Filament\Relatorios\Widgets\GraficoDoRelatorio;
-use Filament\Relatorios\Widgets\IndicadorDoRelatorio;
-use Filament\Relatorios\Widgets\TabelaDoRelatorio;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\DefinicoesDosRelatorios;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Centro\TabelaDoCentro;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDeAgendamentos;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDeCorridas;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDoDetalhe;
+use Filament\Reports\Pages\Relatorios\Ver\TabelaDoDetalheDoBloco;
+use Filament\Reports\Pages\Relatorios\VerRelatorio;
+use Filament\Reports\Resources\RelatorioResource;
+use Filament\Reports\Widgets\GraficoDoRelatorio;
+use Filament\Reports\Widgets\IndicadorDoRelatorio;
+use Filament\Reports\Widgets\TabelaDoRelatorio;
 
 /**
  * O centro de relatorios num painel. Cada ecra pode ser trocado por uma
@@ -26,7 +26,7 @@ use Filament\Relatorios\Widgets\TabelaDoRelatorio;
  * a rota e a permissao do Shield vem do slug e do nome curto da classe, que
  * a subclasse mantem.
  */
-class RelatoriosPlugin implements Plugin
+class ReportsPlugin implements Plugin
 {
     /** @var class-string<CentroDeRelatorios> */
     protected string $centro = CentroDeRelatorios::class;
@@ -50,7 +50,7 @@ class RelatoriosPlugin implements Plugin
 
     public function getId(): string
     {
-        return 'relatorios';
+        return 'reports';
     }
 
     /** @param  class-string<CentroDeRelatorios>  $classe */

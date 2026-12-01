@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios;
+namespace Filament\Reports;
 
 use Illuminate\Contracts\Auth\Authenticatable;
 
@@ -15,7 +15,7 @@ final class Acesso
     /** @return class-string<Authenticatable> */
     public static function modeloDoUtilizador(): string
     {
-        return (string) (config('relatorios.utilizador') ?: config('auth.providers.users.model'));
+        return (string) (config('reports.utilizador') ?: config('auth.providers.users.model'));
     }
 
     public static function eUtilizador(mixed $quem): bool
@@ -25,7 +25,7 @@ final class Acesso
 
     public static function podeTudo(mixed $quem): bool
     {
-        $papel = config('relatorios.permissoes.pode_tudo', 'super_admin');
+        $papel = config('reports.permissoes.pode_tudo', 'super_admin');
 
         return self::eUtilizador($quem)
             && $papel !== null
@@ -55,11 +55,11 @@ final class Acesso
 
     public static function verCentro(mixed $quem): bool
     {
-        return self::pode($quem, (string) config('relatorios.permissoes.ver_centro', 'View:CentroDeRelatorios'));
+        return self::pode($quem, (string) config('reports.permissoes.ver_centro', 'View:CentroDeRelatorios'));
     }
 
     public static function gerir(mixed $quem): bool
     {
-        return self::pode($quem, (string) config('relatorios.permissoes.gerir', 'Gerir:Relatorio'));
+        return self::pode($quem, (string) config('reports.permissoes.gerir', 'Gerir:Relatorio'));
     }
 }

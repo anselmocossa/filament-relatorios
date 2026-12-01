@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 use Filament\Actions\Testing\TestAction;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Servicos\DesenhadorDeBlocos;
-use Filament\Relatorios\Servicos\DTO\BlocoDesenhavel;
-use Filament\Relatorios\Tests\Support\Cenario;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Servicos\DesenhadorDeBlocos;
+use Filament\Reports\Servicos\DTO\BlocoDesenhavel;
+use Filament\Reports\Tests\Support\Cenario;
 use Livewire\Livewire;
 
 it('a tabela de uma fonte simples grava a categoria escolhida no editor', function (): void {

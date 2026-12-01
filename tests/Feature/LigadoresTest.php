@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Ligadores\CabecalhoDosDocumentos;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Modulos;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Ligadores\RegraDeAprovacao;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Tests\Support\SoUmModulo;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Modulos;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Ligadores\RegraDeAprovacao;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Tests\Support\SoUmModulo;
 use Illuminate\Database\QueryException;
 
 it('sem nada ligado ha uma empresa unica, todos os modulos e o nome da aplicacao no cabecalho', function (): void {
@@ -23,7 +23,7 @@ it('sem nada ligado ha uma empresa unica, todos os modulos e o nome da aplicacao
 });
 
 it('um ligador posto na configuracao substitui a omissao', function (): void {
-    config()->set('relatorios.ligadores.Modulos', SoUmModulo::class);
+    config()->set('reports.ligadores.Modulos', SoUmModulo::class);
     app()->forgetInstance(Modulos::class);
 
     expect(app(Modulos::class))->toBeInstanceOf(SoUmModulo::class)

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
-use Filament\Relatorios\Motor\Excepcoes\FormulaInsegura;
+use Filament\Reports\Motor\Excepcoes\FormulaInsegura;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos\Graficos;
+namespace Filament\Reports\Servicos\Graficos;
 
 /**
  * A paleta unica dos graficos do centro de relatorios: ecra, PDF e Excel.

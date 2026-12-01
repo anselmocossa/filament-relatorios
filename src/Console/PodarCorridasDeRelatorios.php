@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Console;
+namespace Filament\Reports\Console;
 
-use Filament\Relatorios\Ligadores\Ficheiros;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
+use Filament\Reports\Ligadores\Ficheiros;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
 use Illuminate\Console\Command;
 
 /**
@@ -15,13 +15,13 @@ use Illuminate\Console\Command;
  */
 final class PodarCorridasDeRelatorios extends Command
 {
-    protected $signature = 'relatorios:podar-corridas';
+    protected $signature = 'reports:prune-runs';
 
     protected $description = 'Apaga as execuções de relatório além do limite configurado, relatório a relatório.';
 
     public function handle(): int
     {
-        $limite = (int) config('relatorios.corridas_guardadas', 30);
+        $limite = (int) config('reports.corridas_guardadas', 30);
         $disco = app(Ficheiros::class)->disco();
 
         $apagadas = 0;

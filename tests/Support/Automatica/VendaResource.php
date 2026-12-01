@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support\Automatica;
+namespace Filament\Reports\Tests\Support\Automatica;
 
-use Filament\Relatorios\Tests\Support\Automatica\Pages\ListarVendas;
-use Filament\Relatorios\Tests\Support\Venda;
+use Filament\Reports\Tests\Support\Automatica\Pages\ListarVendas;
+use Filament\Reports\Tests\Support\Venda;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;

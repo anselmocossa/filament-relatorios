@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support;
+namespace Filament\Reports\Tests\Support;
 
-use Filament\Relatorios\Ligadores\Modulos;
+use Filament\Reports\Ligadores\Modulos;
 use UnitEnum;
 
 /** Ligador de teste: so o modulo «vendas» esta ligado. */

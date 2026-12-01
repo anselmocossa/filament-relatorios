@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
-use Filament\Relatorios\Ligadores\RegraDeAprovacao;
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
+use Filament\Reports\Ligadores\RegraDeAprovacao;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\Excepcoes\ConsultaInvalida;
 
 /**
  * Agrupa linhas ja calculadas (Notas) pelas colunas que a pessoa marcou.

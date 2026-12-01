@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\DTO;
+namespace Filament\Reports\Motor\DTO;
 
 /**
  * O pedido completo que o MotorDeConsulta recebe: dimensao, metricas e conta,

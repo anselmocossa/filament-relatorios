@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages;
+namespace Filament\Reports\Pages;
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
@@ -11,11 +11,11 @@ use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Motor\Automatica\DefinicoesDaFonte;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\Automatica\LeitorDoRecurso;
-use Filament\Relatorios\Motor\RegistoDeDominios;
+use Filament\Reports\Acesso;
+use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
+use Filament\Reports\Motor\RegistoDeDominios;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Component;
@@ -42,7 +42,7 @@ class DefinicoesDosRelatorios extends Page implements HasForms
 {
     use InteractsWithForms;
 
-    protected static ?string $slug = 'relatorios/definicoes';
+    protected static ?string $slug = 'reports/settings';
 
     protected static bool $shouldRegisterNavigation = false;
 
@@ -61,7 +61,7 @@ class DefinicoesDosRelatorios extends Page implements HasForms
 
     public static function podeDefinir(mixed $quem): bool
     {
-        return Acesso::pode($quem, (string) config('relatorios.permissoes.definicoes', 'View:DefinicoesDosRelatorios'));
+        return Acesso::pode($quem, (string) config('reports.permissoes.definicoes', 'View:DefinicoesDosRelatorios'));
     }
 
     public function getTitle(): string|Htmlable

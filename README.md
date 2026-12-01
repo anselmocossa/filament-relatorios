@@ -1,14 +1,14 @@
-# Filament Relatórios
+# Filament Reports
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/anselmocossa/filament-relatorios.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-relatorios)
-[![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-relatorios.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-relatorios)
-[![License](https://img.shields.io/packagist/l/anselmocossa/filament-relatorios.svg?style=flat-square)](LICENSE.md)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/anselmocossa/filament-reports.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-reports)
+[![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-reports.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-reports)
+[![License](https://img.shields.io/packagist/l/anselmocossa/filament-reports.svg?style=flat-square)](LICENSE.md)
 
 A report centre for Filament panels. Your users build their own reports in a step-by-step wizard (tables, charts, numbers and text blocks), open them in the panel, export them to PDF and Excel, and schedule them by e-mail. Every resource in your panel can be a data source with no code at all, and you can declare richer sources by hand when you need them.
 
 It started as the report centre of a school management product and runs in production there.
 
-> **Interface language:** the user interface is in Portuguese (Mozambique and Portugal). The code, configuration and this guide are documented in English. Translation catalogs are planned; see [Localization](#localization).
+> **Language:** the package name, namespace, routes, commands, configuration keys and this guide are in English. The user interface and the internal class names are in Portuguese (Mozambique and Portugal). Translation catalogs are planned; see [Localization](#localization).
 
 ## Screenshots
 
@@ -64,14 +64,14 @@ It started as the report centre of a school management product and runs in produ
 Install the package via Composer:
 
 ```bash
-composer require anselmocossa/filament-relatorios
+composer require anselmocossa/filament-reports
 ```
 
 Publish the config file and the migrations, then migrate:
 
 ```bash
-php artisan vendor:publish --tag="relatorios-config"
-php artisan vendor:publish --tag="relatorios-migrations"
+php artisan vendor:publish --tag="reports-config"
+php artisan vendor:publish --tag="reports-migrations"
 php artisan migrate
 ```
 
@@ -80,17 +80,17 @@ The migrations are only published, never loaded automatically, so a project that
 Register the plugin in your panel provider:
 
 ```php
-use Filament\Relatorios\RelatoriosPlugin;
+use Filament\Reports\ReportsPlugin;
 
 public function panel(Panel $panel): Panel
 {
     return $panel
         // ...
-        ->plugin(RelatoriosPlugin::make());
+        ->plugin(ReportsPlugin::make());
 }
 ```
 
-The report centre is now at `/relatorios` in that panel.
+The report centre is now at `/reports` in that panel.
 
 ### Scheduler and queue
 
@@ -99,11 +99,11 @@ Add the two commands to your scheduler, for example in `routes/console.php`:
 ```php
 use Illuminate\Support\Facades\Schedule;
 
-Schedule::command('relatorios:correr-agendamentos')->everyFiveMinutes();
-Schedule::command('relatorios:podar-corridas')->daily();
+Schedule::command('reports:run-schedules')->everyFiveMinutes();
+Schedule::command('reports:prune-runs')->daily();
 ```
 
-`relatorios:correr-agendamentos` sends the scheduled reports that are due. `relatorios:podar-corridas` deletes old export runs, keeping the last `corridas_guardadas` per report. Exports run as queued jobs, so keep a worker running (`php artisan queue:work`).
+`reports:run-schedules` sends the scheduled reports that are due. `reports:prune-runs` deletes old export runs, keeping the last `corridas_guardadas` per report. Exports run as queued jobs, so keep a worker running (`php artisan queue:work`).
 
 ## Data sources
 
@@ -116,9 +116,9 @@ Out of the box, every resource in the panel with a list page is a source:
 - the query is the resource's `getEloquentQuery()`, and with tenants it is filtered by the requested tenant;
 - only users who pass the resource's `canViewAny()` see the source.
 
-Columns computed only on screen, `$hidden` attributes, JSON and binary columns are left out, and so are resources that come from other packages unless you list them in `modelos.incluir`. A declared source that also implements `Filament\Relatorios\Motor\TemModelo` and returns the same model replaces the automatic one.
+Columns computed only on screen, `$hidden` attributes, JSON and binary columns are left out, and so are resources that come from other packages unless you list them in `modelos.incluir`. A declared source that also implements `Filament\Reports\Motor\TemModelo` and returns the same model replaces the automatic one.
 
-You set the ceiling in `config/relatorios.php`:
+You set the ceiling in `config/reports.php`:
 
 ```php
 'fonte_automatica' => [
@@ -138,26 +138,26 @@ Inside that ceiling, an administrator chooses per tenant on the **Definições d
 
 ### Declared sources
 
-When you want named measures, relations, custom labels or filters, implement `Filament\Relatorios\Motor\DefinicaoDeDominio` and register the class in `config/relatorios.php`:
+When you want named measures, relations, custom labels or filters, implement `Filament\Reports\Motor\DefinicaoDeDominio` and register the class in `config/reports.php`:
 
 ```php
 'dominios' => [
-    App\Filament\Relatorios\OrdersSource::class,
+    App\Filament\Reports\OrdersSource::class,
 ],
 ```
 
 A source for the shop orders of the Filament demo:
 
 ```php
-namespace App\Filament\Relatorios;
+namespace App\Filament\Reports;
 
 use App\Models\Shop\Order;
 use Filament\QueryBuilder\Constraints\NumberConstraint;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\DTO\ColunaDeData;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Sql\Dialecto;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\DTO\ColunaDeData;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Sql\Dialecto;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
@@ -234,17 +234,17 @@ What each method gives the wizard:
 | `consultaBase($tenantId)` | The base query, already scoped to the tenant |
 | `restricoes()` | Filament Query Builder constraints for the filters step |
 
-Use `Filament\Relatorios\Sql\Dialecto::truncarData()` for date grouping: it writes the right SQL for PostgreSQL, SQL Server and SQLite.
+Use `Filament\Reports\Sql\Dialecto::truncarData()` for date grouping: it writes the right SQL for PostgreSQL, SQL Server and SQLite.
 
 ## Bindings
 
-Everything the centre asks your project goes through a binding in `Filament\Relatorios\Ligadores`. Each has a default; to replace one, point its key in `relatorios.ligadores` to your class.
+Everything the centre asks your project goes through a binding in `Filament\Reports\Ligadores`. Each has a default; to replace one, point its key in `reports.ligadores` to your class.
 
 | Binding | What it answers | Default |
 |---|---|---|
 | `Empresa` | Current tenant, tenant scoping and filling | A single company (`EmpresaUnica`) |
 | `Modulos` | Whether a source's module is on | Every module on |
-| `Ficheiros` | Disk and folder for exported files | `relatorios.disco`, one folder per tenant |
+| `Ficheiros` | Disk and folder for exported files | `reports.disco`, one folder per tenant |
 | `CabecalhoDosDocumentos` | Name, subtitle and logo on PDF and Excel | The application name |
 | `Periodos` | Periods of your own (a school year, a fiscal year) | None beyond the built-in ones |
 | `RegraDeAprovacao` | The "pass rate" measure | None (the measure is not offered) |
@@ -265,18 +265,18 @@ Everything the centre asks your project goes through a binding in `Filament\Rela
 | `View:DefinicoesDosRelatorios` | Open the report settings |
 | Role `super_admin` | Sees and manages everything |
 
-Declared sources ask for their own permission (`permissao()`); automatic sources follow the resource's `canViewAny()`. All names can be changed in `relatorios.permissoes`, so they fit Filament Shield or any naming you already use.
+Declared sources ask for their own permission (`permissao()`); automatic sources follow the resource's `canViewAny()`. All names can be changed in `reports.permissoes`, so they fit Filament Shield or any naming you already use.
 
 ## Configuration
 
-The published `config/relatorios.php` also holds:
+The published `config/reports.php` also holds:
 
 | Key | Default | Purpose |
 |---|---|---|
 | `empresa_unica` | a fixed UUID | Tenant id when the project has a single company |
 | `utilizador` | the auth model | User model for authors and recipients |
 | `fuso` | `app.timezone` | Time zone of report dates |
-| `disco`, `pasta` | default disk, `relatorios` | Where exports are stored |
+| `disco`, `pasta` | default disk, `reports` | Where exports are stored |
 | `textos.empresa` | `empresa` | The word for "company" in the interface (a school, a shop) |
 | `corridas_guardadas` | `30` | Export runs kept per report |
 | `linhas_por_bloco` | `50` | Row ceiling a table block shows at once |
@@ -287,7 +287,7 @@ The published `config/relatorios.php` also holds:
 Every page and the resource can be replaced by a subclass of your own:
 
 ```php
-RelatoriosPlugin::make()
+ReportsPlugin::make()
     ->centro(App\Filament\Pages\MyReportCentre::class)
     ->assistente(App\Filament\Pages\MyReportWizard::class)
     ->ver(App\Filament\Pages\MyReportPage::class)
@@ -301,14 +301,14 @@ The interface is currently in Portuguese only. Extracting the strings into trans
 
 ## Testing
 
-The suite runs on PostgreSQL, in a database of its own (`relatorios_plugin_test`, or `RELATORIOS_TEST_DB`):
+The suite runs on PostgreSQL, in a database of its own (`reports_plugin_test`, or `REPORTS_TEST_DB`):
 
 ```bash
-createdb relatorios_plugin_test
+createdb reports_plugin_test
 composer test
 ```
 
-To run it on SQL Server, set `RELATORIOS_TEST_DRIVER=sqlsrv`.
+To run it on SQL Server, set `REPORTS_TEST_DRIVER=sqlsrv`.
 
 ## Changelog
 
@@ -321,7 +321,7 @@ Issues and pull requests are welcome. Please run `composer lint` and `composer t
 ## Security Vulnerabilities
 
 Please do not use the issue tracker for a security problem. Report it through
-[a private advisory](https://github.com/anselmocossa/filament-relatorios/security/advisories/new)
+[a private advisory](https://github.com/anselmocossa/filament-reports/security/advisories/new)
 or by e-mail to anselmokossa.apk@gmail.com. [SECURITY.md](SECURITY.md) says what is in scope,
 what to include and what to expect.
 

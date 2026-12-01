@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Ligadores\Modulos;
-use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\Excepcoes\FonteDesligada;
-use Filament\Relatorios\Motor\Excepcoes\SemAcessoAoDominio;
+use Filament\Reports\Acesso;
+use Filament\Reports\Ligadores\Modulos;
+use Filament\Reports\Motor\Automatica\FonteAutomatica;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\Excepcoes\FonteDesligada;
+use Filament\Reports\Motor\Excepcoes\SemAcessoAoDominio;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Config;
@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Config;
  * O registo dos dominios do centro de relatorios e o portao de entrada:
  * modulo ligado na escola mais permissao de quem esta a ver. Falha fechada.
  *
- * Le config('relatorios.dominios'), uma lista de classes, junta-lhe as
+ * Le config('reports.dominios'), uma lista de classes, junta-lhe as
  * fontes automaticas (os ecras do painel) e guarda o que resolveu por
  * instancia. As declaradas vem primeiro.
  */
@@ -39,7 +39,7 @@ final class RegistoDeDominios
         }
 
         /** @var list<class-string<DefinicaoDeDominio>> $classes */
-        $classes = Config::array('relatorios.dominios', []);
+        $classes = Config::array('reports.dominios', []);
 
         return $this->cache = collect($classes)
             ->map(fn (string $classe): DefinicaoDeDominio => app($classe))

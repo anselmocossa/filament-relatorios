@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Enums;
+namespace Filament\Reports\Enums;
 
-use Filament\Relatorios\Textos;
+use Filament\Reports\Textos;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;

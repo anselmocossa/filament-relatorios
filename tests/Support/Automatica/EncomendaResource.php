@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support\Automatica;
+namespace Filament\Reports\Tests\Support\Automatica;
 
-use Filament\Relatorios\Tests\Support\Automatica\Pages\ListarEncomendas;
+use Filament\Reports\Tests\Support\Automatica\Pages\ListarEncomendas;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;

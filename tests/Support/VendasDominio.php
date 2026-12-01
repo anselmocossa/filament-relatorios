@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support;
+namespace Filament\Reports\Tests\Support;
 
 use Filament\QueryBuilder\Constraints\NumberConstraint;
 use Filament\QueryBuilder\Constraints\TextConstraint;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\DTO\ColunaDeData;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Sql\Dialecto;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\DTO\ColunaDeData;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Sql\Dialecto;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\MedidaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\Excepcoes\FormulaInsegura;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\MedidaDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\Excepcoes\FormulaInsegura;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;

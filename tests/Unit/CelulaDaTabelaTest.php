@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Widgets\TabelaDoRelatorio;
+use Filament\Reports\Widgets\TabelaDoRelatorio;
 
 it('uma categoria com algarismos sai como vem: o ano 2026 nao vira 2 026', function (): void {
     expect(TabelaDoRelatorio::celula('ano', '2026', categoria: true))->toBe('2026')

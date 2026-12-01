@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
 use BackedEnum;
 use Filament\Facades\Filament;
@@ -12,14 +12,14 @@ use Filament\QueryBuilder\Constraints\DateConstraint;
 use Filament\QueryBuilder\Constraints\NumberConstraint;
 use Filament\QueryBuilder\Constraints\SelectConstraint;
 use Filament\QueryBuilder\Constraints\TextConstraint;
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Motor\DecideOAcesso;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\DTO\ColunaDeData;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\TemModelo;
-use Filament\Relatorios\Sql\Dialecto;
+use Filament\Reports\Acesso;
+use Filament\Reports\Motor\DecideOAcesso;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\DTO\ColunaDeData;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\TemModelo;
+use Filament\Reports\Sql\Dialecto;
 use Filament\Resources\Resource;
 use Filament\Support\Contracts\HasLabel;
 use Filament\Support\Icons\Heroicon;

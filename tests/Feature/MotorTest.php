@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Ligadores\Modulos;
-use Filament\Relatorios\Motor\DTO\ColunaCalculada;
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
-use Filament\Relatorios\Motor\Excepcoes\FormulaInsegura;
-use Filament\Relatorios\Motor\MotorDeConsulta;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Tests\Support\SoUmModulo;
-use Filament\Relatorios\Tests\Support\Utilizador;
-use Filament\Relatorios\Tests\Support\Venda;
-use Filament\Relatorios\Tests\Support\VendasDominio;
+use Filament\Reports\Ligadores\Modulos;
+use Filament\Reports\Motor\DTO\ColunaCalculada;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\PedidoDeConsulta;
+use Filament\Reports\Motor\Excepcoes\FormulaInsegura;
+use Filament\Reports\Motor\MotorDeConsulta;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Tests\Support\SoUmModulo;
+use Filament\Reports\Tests\Support\Utilizador;
+use Filament\Reports\Tests\Support\Venda;
+use Filament\Reports\Tests\Support\VendasDominio;
 use Spatie\Permission\Models\Permission;
 
 beforeEach(function (): void {
-    config()->set('relatorios.dominios', [VendasDominio::class]);
+    config()->set('reports.dominios', [VendasDominio::class]);
     app(RegistoDeDominios::class)->esquecer();
 
     foreach ([
@@ -78,7 +78,7 @@ it('a fonte de um modulo desligado nao aparece em disponiveis()', function (): v
 
     expect(app(RegistoDeDominios::class)->disponiveis($quem)->map->chave()->all())->toBe(['vendas']);
 
-    config()->set('relatorios.ligadores.Modulos', SoUmModulo::class);
+    config()->set('reports.ligadores.Modulos', SoUmModulo::class);
     app()->forgetInstance(Modulos::class);
     expect(app(RegistoDeDominios::class)->disponiveis($quem))->toHaveCount(1);
 

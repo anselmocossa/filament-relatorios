@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages;
+namespace Filament\Reports\Pages;
 
 use Filament\Actions\Action;
 use Filament\Pages\Page;
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Centro\TabelaDoCentro;
+use Filament\Reports\Acesso;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Centro\TabelaDoCentro;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
@@ -26,7 +26,7 @@ use Illuminate\Contracts\Support\Htmlable;
  */
 class CentroDeRelatorios extends Page
 {
-    protected static ?string $slug = 'relatorios';
+    protected static ?string $slug = 'reports';
 
     protected static bool $shouldRegisterNavigation = false;
 

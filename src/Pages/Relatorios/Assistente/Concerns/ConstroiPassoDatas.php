@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
-use Filament\Relatorios\Motor\DTO\ColunaDeData;
-use Filament\Relatorios\Motor\ResolucaoDePeriodos;
+use Filament\Reports\Motor\DTO\ColunaDeData;
+use Filament\Reports\Motor\ResolucaoDePeriodos;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;

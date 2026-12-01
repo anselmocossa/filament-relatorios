@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos\Exportacao;
+namespace Filament\Reports\Servicos\Exportacao;
 
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Ligadores\CabecalhoDosDocumentos;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Tempo;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Tempo;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithCustomStartCell;

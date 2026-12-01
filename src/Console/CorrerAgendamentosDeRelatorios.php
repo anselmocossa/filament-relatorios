@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Console;
+namespace Filament\Reports\Console;
 
 use Carbon\CarbonImmutable;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Mail\RelatorioAgendado;
-use Filament\Relatorios\Models\AgendamentoDeRelatorio;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Servicos\ServicoDeCorridas;
-use Filament\Relatorios\Tempo;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Mail\RelatorioAgendado;
+use Filament\Reports\Models\AgendamentoDeRelatorio;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Servicos\ServicoDeCorridas;
+use Filament\Reports\Tempo;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -40,7 +40,7 @@ use Throwable;
  */
 final class CorrerAgendamentosDeRelatorios extends Command
 {
-    protected $signature = 'relatorios:correr-agendamentos';
+    protected $signature = 'reports:run-schedules';
 
     protected $description = 'Dispara os agendamentos de relatório vencidos: gera a corrida e envia por email.';
 

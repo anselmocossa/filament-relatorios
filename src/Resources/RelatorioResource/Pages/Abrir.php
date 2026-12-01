@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Resources\RelatorioResource\Pages;
+namespace Filament\Reports\Resources\RelatorioResource\Pages;
 
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Resources\RelatorioResource;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Resources\RelatorioResource;
 use Filament\Resources\Pages\Page;
 
 /** A morada do recurso abre o centro de relatorios. */

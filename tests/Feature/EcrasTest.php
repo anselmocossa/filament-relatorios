@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Centro\TabelaDoCentro;
-use Filament\Relatorios\Pages\Relatorios\VerRelatorio;
-use Filament\Relatorios\Tests\Support\Cenario;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Centro\TabelaDoCentro;
+use Filament\Reports\Pages\Relatorios\VerRelatorio;
+use Filament\Reports\Tests\Support\Cenario;
 use Livewire\Livewire;
 
 it('o painel com o plugin mostra o centro, o assistente e o relatorio', function (): void {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Ficheiros;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Ficheiros;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,12 +16,12 @@ final class FicheirosNoDisco implements Ficheiros
 
     public function disco(): Filesystem
     {
-        return Storage::disk(config('relatorios.disco') ?: config('filesystems.default'));
+        return Storage::disk(config('reports.disco') ?: config('filesystems.default'));
     }
 
     public function caminho(string $relativo): string
     {
-        $pasta = trim((string) config('relatorios.pasta', 'relatorios'), '/');
+        $pasta = trim((string) config('reports.pasta', 'reports'), '/');
 
         return $pasta.'/'.$this->empresa->id().'/'.ltrim($relativo, '/');
     }

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 /**
  * Um dominio cujas linhas ja vem calculadas (a nota final, por exemplo).

@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Tests\TestCase;
+use Filament\Reports\Tests\TestCase;
 
 uses(TestCase::class)->in('Feature', 'Unit');

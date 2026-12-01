@@ -17,6 +17,6 @@
     <php>
         <ini name="memory_limit" value="1G"/>
         <env name="APP_ENV" value="testing"/>
-        <env name="RELATORIOS_TEST_DB" value="relatorios_plugin_test"/>
+        <env name="REPORTS_TEST_DB" value="reports_plugin_test"/>
     </php>
 </phpunit>

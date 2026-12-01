@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Concerns;
 
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\RegistoDeDominios;
+use Filament\Reports\Acesso;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\RegistoDeDominios;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 

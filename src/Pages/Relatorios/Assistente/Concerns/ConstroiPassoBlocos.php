@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Assistente\Concerns;
 
 use Closure;
 use Filament\Actions\Action;
@@ -19,20 +19,20 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Compat\ArvoreDeRegras;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Motor\AgregadosDoBloco;
-use Filament\Relatorios\Motor\AvaliadorDeFormulas;
-use Filament\Relatorios\Motor\ColunasPorLinha;
-use Filament\Relatorios\Motor\ConsultaDoGrafico;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
-use Filament\Relatorios\Motor\Excepcoes\FormulaInsegura;
-use Filament\Relatorios\Motor\FonteDeLinhas;
-use Filament\Relatorios\Motor\FontePronta;
-use Filament\Relatorios\Motor\MedidasDosGraficos;
+use Filament\Reports\Compat\ArvoreDeRegras;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Motor\AgregadosDoBloco;
+use Filament\Reports\Motor\AvaliadorDeFormulas;
+use Filament\Reports\Motor\ColunasPorLinha;
+use Filament\Reports\Motor\ConsultaDoGrafico;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\Excepcoes\ConsultaInvalida;
+use Filament\Reports\Motor\Excepcoes\FormulaInsegura;
+use Filament\Reports\Motor\FonteDeLinhas;
+use Filament\Reports\Motor\FontePronta;
+use Filament\Reports\Motor\MedidasDosGraficos;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Livewire;
@@ -658,7 +658,7 @@ trait ConstroiPassoBlocos
 
     private function painelFonteEColunas(): View
     {
-        return View::make('relatorios::filament.fonte-e-colunas')
+        return View::make('reports::filament.fonte-e-colunas')
             ->visible(fn (Get $get): bool => $this->usaPainelDeCampos($get))
             ->viewData(function (Get $get, View $component): array {
                 $fonte = $get('dominio');

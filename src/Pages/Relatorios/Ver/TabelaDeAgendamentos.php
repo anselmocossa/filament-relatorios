@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Ver;
+namespace Filament\Reports\Pages\Relatorios\Ver;
 
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
@@ -12,8 +12,8 @@ use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\AgendamentoDeRelatorio;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\AgendamentoDeRelatorio;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Concerns\InteractsWithSchemas;

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
-use Filament\Relatorios\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Empresa;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,7 +20,7 @@ final class EmpresaUnica implements Empresa
 
     public function id(): string
     {
-        return (string) config('relatorios.empresa_unica', self::ID);
+        return (string) config('reports.empresa_unica', self::ID);
     }
 
     public function nome(?string $id = null): string

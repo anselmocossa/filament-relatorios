@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support\Automatica;
+namespace Filament\Reports\Tests\Support\Automatica;
 
 use Filament\Support\Contracts\HasLabel;
 

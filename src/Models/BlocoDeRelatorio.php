@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Models;
+namespace Filament\Reports\Models;
 
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Models\Concerns\DaEmpresa;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Models\Concerns\DaEmpresa;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

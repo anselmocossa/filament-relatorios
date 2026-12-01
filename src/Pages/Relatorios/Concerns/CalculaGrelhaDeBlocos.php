@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Concerns;
+namespace Filament\Reports\Pages\Relatorios\Concerns;
 
 /**
  * A regra da grelha dos blocos, partilhada pela pagina do relatorio e pela

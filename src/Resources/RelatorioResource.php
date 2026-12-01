@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Resources;
+namespace Filament\Reports\Resources;
 
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Resources\RelatorioResource\Pages\Abrir;
+use Filament\Reports\Acesso;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Resources\RelatorioResource\Pages\Abrir;
 use Filament\Resources\Resource;
 
 /**
@@ -17,7 +17,7 @@ class RelatorioResource extends Resource
 {
     protected static ?string $model = Relatorio::class;
 
-    protected static ?string $slug = 'relatorios-guardados';
+    protected static ?string $slug = 'saved-reports';
 
     protected static ?string $navigationLabel = 'Relatórios';
 

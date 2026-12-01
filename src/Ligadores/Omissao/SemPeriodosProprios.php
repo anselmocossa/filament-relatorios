@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
 use Carbon\CarbonImmutable;
-use Filament\Relatorios\Ligadores\Periodos;
+use Filament\Reports\Ligadores\Periodos;
 
 final class SemPeriodosProprios implements Periodos
 {

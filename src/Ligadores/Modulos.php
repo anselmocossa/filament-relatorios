@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores;
+namespace Filament\Reports\Ligadores;
 
 use UnitEnum;
 

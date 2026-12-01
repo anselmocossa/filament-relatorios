@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Widgets;
+namespace Filament\Reports\Widgets;
 
-use Filament\Relatorios\Servicos\DesenhadorDeBlocos;
-use Filament\Relatorios\Widgets\Concerns\ConstroiBlocoDesenhavel;
+use Filament\Reports\Servicos\DesenhadorDeBlocos;
+use Filament\Reports\Widgets\Concerns\ConstroiBlocoDesenhavel;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Contracts\Support\Htmlable;
 use RuntimeException;

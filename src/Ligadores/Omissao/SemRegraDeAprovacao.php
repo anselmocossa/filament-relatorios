@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Ligadores\Omissao;
+namespace Filament\Reports\Ligadores\Omissao;
 
-use Filament\Relatorios\Ligadores\RegraDeAprovacao;
+use Filament\Reports\Ligadores\RegraDeAprovacao;
 
 final class SemRegraDeAprovacao implements RegraDeAprovacao
 {

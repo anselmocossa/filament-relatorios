@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Sql;
+namespace Filament\Reports\Sql;
 
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;

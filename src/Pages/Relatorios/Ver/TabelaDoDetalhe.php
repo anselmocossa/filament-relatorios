@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Ver;
+namespace Filament\Reports\Pages\Relatorios\Ver;
 
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Pages\Relatorios\Ver\Apoio\ConsultaDoDetalhe;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Pages\Relatorios\Ver\Apoio\ConsultaDoDetalhe;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;

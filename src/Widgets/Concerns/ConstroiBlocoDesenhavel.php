@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Widgets\Concerns;
+namespace Filament\Reports\Widgets\Concerns;
 
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Servicos\DTO\BlocoDesenhavel;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Servicos\DTO\BlocoDesenhavel;
 
 /**
  * As duas propriedades publicas que os tres widgets de relatorio partilham:

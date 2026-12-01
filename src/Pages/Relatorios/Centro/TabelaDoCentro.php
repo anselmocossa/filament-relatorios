@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Centro;
+namespace Filament\Reports\Pages\Relatorios\Centro;
 
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -10,18 +10,18 @@ use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Forms\Components\Radio;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Acesso;
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Concerns\AutorizaLinhaDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\VerRelatorio;
-use Filament\Relatorios\Textos;
+use Filament\Reports\Acesso;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\Automatica\FonteAutomatica;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Concerns\AutorizaLinhaDeRelatorio;
+use Filament\Reports\Pages\Relatorios\VerRelatorio;
+use Filament\Reports\Textos;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;

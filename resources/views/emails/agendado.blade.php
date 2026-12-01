@@ -23,7 +23,7 @@ Formato
 Gerado em
 </p>
 <p style="margin: 0; font-size: 16px; color: #0d0d0d;">
-{{ \Filament\Relatorios\Tempo::em($corrida->terminou_em)?->format('d/m/Y H:i') ?? 'sem dados' }}
+{{ \Filament\Reports\Tempo::em($corrida->terminou_em)?->format('d/m/Y H:i') ?? 'sem dados' }}
 </p>
 </x-mail::panel>
 

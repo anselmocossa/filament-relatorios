@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\DTO;
+namespace Filament\Reports\Motor\DTO;
 
 /**
  * Uma coluna de data candidata ao periodo do relatorio: a entrada na escola

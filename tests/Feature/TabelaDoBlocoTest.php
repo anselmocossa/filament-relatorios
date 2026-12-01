@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Tests\Support\Cenario;
-use Filament\Relatorios\Widgets\TabelaDoRelatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Tests\Support\Cenario;
+use Filament\Reports\Widgets\TabelaDoRelatorio;
 use Livewire\Livewire;
 
 /*

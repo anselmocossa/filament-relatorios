@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos;
+namespace Filament\Reports\Servicos;
 
 use Carbon\CarbonImmutable;
-use Filament\Relatorios\Motor\AgregadorDeLinhas;
-use Filament\Relatorios\Motor\AgregadosDoBloco;
-use Filament\Relatorios\Motor\AvaliadorDeFormulas;
-use Filament\Relatorios\Motor\AvaliadorDeRegras;
-use Filament\Relatorios\Motor\ColunasPorLinha;
-use Filament\Relatorios\Motor\ConsultaDoGrafico;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\DTO\ColunaCalculada;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
-use Filament\Relatorios\Motor\DTO\PedidoDePeriodo;
-use Filament\Relatorios\Motor\FonteDeLinhas;
-use Filament\Relatorios\Motor\FontePronta;
-use Filament\Relatorios\Motor\MedidasDosGraficos;
-use Filament\Relatorios\Motor\MotorDeConsulta;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Servicos\DTO\BlocoDesenhavel;
-use Filament\Relatorios\Servicos\Graficos\PaletaDosGraficos;
+use Filament\Reports\Motor\AgregadorDeLinhas;
+use Filament\Reports\Motor\AgregadosDoBloco;
+use Filament\Reports\Motor\AvaliadorDeFormulas;
+use Filament\Reports\Motor\AvaliadorDeRegras;
+use Filament\Reports\Motor\ColunasPorLinha;
+use Filament\Reports\Motor\ConsultaDoGrafico;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\DTO\ColunaCalculada;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\PedidoDeConsulta;
+use Filament\Reports\Motor\DTO\PedidoDePeriodo;
+use Filament\Reports\Motor\FonteDeLinhas;
+use Filament\Reports\Motor\FontePronta;
+use Filament\Reports\Motor\MedidasDosGraficos;
+use Filament\Reports\Motor\MotorDeConsulta;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Servicos\DTO\BlocoDesenhavel;
+use Filament\Reports\Servicos\Graficos\PaletaDosGraficos;
 
 /**
  * O servico fino que traduz um bloco no que o ecra desenha: grafico, tabela

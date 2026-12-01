@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
 use Filament\Facades\Filament;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\TemModelo;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\TemModelo;
 use Filament\Resources\Resource;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -121,19 +121,19 @@ final class FontesAutomaticas
         $recursos = [];
 
         foreach (Filament::getPanels() as $painel) {
-            if (! $painel->hasPlugin('relatorios')) {
+            if (! $painel->hasPlugin('reports')) {
                 continue;
             }
 
             foreach ($painel->getResources() as $recurso) {
                 // Os ecras do proprio plugin (os relatorios) nunca sao fonte.
-                if (str_starts_with($recurso::getModel(), 'Filament\\Relatorios\\Models\\')) {
+                if (str_starts_with($recurso::getModel(), 'Filament\\Reports\\Models\\')) {
                     continue;
                 }
 
                 // Os ecras de pacotes instalados (Shield, Launchpad...) nao sao
                 // ecras do projecto: so entram se o programador os incluir.
-                if (self::vemDeUmPacote($recurso) && ! in_array($recurso, (array) config('relatorios.fonte_automatica.modelos.incluir', []), true)) {
+                if (self::vemDeUmPacote($recurso) && ! in_array($recurso, (array) config('reports.fonte_automatica.modelos.incluir', []), true)) {
                     continue;
                 }
 
@@ -187,13 +187,13 @@ final class FontesAutomaticas
     {
         $modelo = $recurso::getModel();
         $nomeia = fn (array $lista): bool => in_array($modelo, $lista, true) || in_array($recurso, $lista, true);
-        $incluir = (array) config('relatorios.fonte_automatica.modelos.incluir', []);
+        $incluir = (array) config('reports.fonte_automatica.modelos.incluir', []);
 
         if ($incluir !== [] && ! $nomeia($incluir)) {
             return false;
         }
 
-        return ! $nomeia((array) config('relatorios.fonte_automatica.modelos.excluir', []));
+        return ! $nomeia((array) config('reports.fonte_automatica.modelos.excluir', []));
     }
 
     /**
@@ -205,7 +205,7 @@ final class FontesAutomaticas
      */
     public function colunasEscondidas(string $modelo): array
     {
-        $config = (array) config('relatorios.fonte_automatica.colunas_escondidas', []);
+        $config = (array) config('reports.fonte_automatica.colunas_escondidas', []);
 
         return array_values(array_unique([...(array) ($config['*'] ?? []), ...(array) ($config[$modelo] ?? [])]));
     }
@@ -257,7 +257,7 @@ final class FontesAutomaticas
         $empresa = app(Empresa::class)->actual() ?? EmpresaUnica::ID;
         $modelos = [];
 
-        foreach ((array) config('relatorios.dominios', []) as $classe) {
+        foreach ((array) config('reports.dominios', []) as $classe) {
             try {
                 /** @var DefinicaoDeDominio $dominio */
                 $dominio = app($classe);
@@ -280,6 +280,6 @@ final class FontesAutomaticas
             $empresa = '';
         }
 
-        return $empresa.'|'.$this->definicoes->versao().'|'.md5(serialize([config('relatorios.fonte_automatica'), config('relatorios.dominios')]));
+        return $empresa.'|'.$this->definicoes->versao().'|'.md5(serialize([config('reports.fonte_automatica'), config('reports.dominios')]));
     }
 }

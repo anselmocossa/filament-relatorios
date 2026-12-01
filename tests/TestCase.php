@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests;
+namespace Filament\Reports\Tests;
 
 use Barryvdh\DomPDF\ServiceProvider as DomPdfServiceProvider;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
@@ -12,8 +12,8 @@ use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
 use Filament\Infolists\InfolistsServiceProvider;
 use Filament\Notifications\NotificationsServiceProvider;
-use Filament\Relatorios\RelatoriosServiceProvider;
-use Filament\Relatorios\Tests\Support\Utilizador;
+use Filament\Reports\ReportsServiceProvider;
+use Filament\Reports\Tests\Support\Utilizador;
 use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
@@ -25,8 +25,8 @@ use Orchestra\Testbench\TestCase as BaseTestCase;
 use Spatie\Permission\PermissionServiceProvider;
 
 /**
- * Os testes correm em Postgres (base propria, RELATORIOS_TEST_DB), ou em SQL
- * Server com RELATORIOS_TEST_DRIVER=sqlsrv; nunca em SQLite: o SQLite esconde
+ * Os testes correm em Postgres (base propria, REPORTS_TEST_DB), ou em SQL
+ * Server com REPORTS_TEST_DRIVER=sqlsrv; nunca em SQLite: o SQLite esconde
  * erros que o Postgres da.
  */
 abstract class TestCase extends BaseTestCase
@@ -52,7 +52,7 @@ abstract class TestCase extends BaseTestCase
             PermissionServiceProvider::class,
             DomPdfServiceProvider::class,
             ExcelServiceProvider::class,
-            RelatoriosServiceProvider::class,
+            ReportsServiceProvider::class,
             TestPanelProvider::class,
         ];
     }
@@ -71,7 +71,7 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Postgres por omissao; RELATORIOS_TEST_DRIVER=sqlsrv corre a mesma
+     * Postgres por omissao; REPORTS_TEST_DRIVER=sqlsrv corre a mesma
      * bateria em SQL Server (as credenciais vem do ambiente, nunca de um
      * ficheiro).
      *
@@ -80,17 +80,17 @@ abstract class TestCase extends BaseTestCase
     private static function ligacaoDeTeste(): array
     {
         $comum = [
-            'host' => env('RELATORIOS_TEST_HOST', '127.0.0.1'),
-            'database' => env('RELATORIOS_TEST_DB', 'relatorios_plugin_test'),
-            'password' => env('RELATORIOS_TEST_PASSWORD', ''),
+            'host' => env('REPORTS_TEST_HOST', '127.0.0.1'),
+            'database' => env('REPORTS_TEST_DB', 'reports_plugin_test'),
+            'password' => env('REPORTS_TEST_PASSWORD', ''),
             'prefix' => '',
         ];
 
-        if (env('RELATORIOS_TEST_DRIVER') === 'sqlsrv') {
+        if (env('REPORTS_TEST_DRIVER') === 'sqlsrv') {
             return $comum + [
                 'driver' => 'sqlsrv',
-                'port' => env('RELATORIOS_TEST_PORT', '1433'),
-                'username' => env('RELATORIOS_TEST_USER', 'sa'),
+                'port' => env('REPORTS_TEST_PORT', '1433'),
+                'username' => env('REPORTS_TEST_USER', 'sa'),
                 'charset' => 'utf8',
                 'trust_server_certificate' => true,
             ];
@@ -98,8 +98,8 @@ abstract class TestCase extends BaseTestCase
 
         return $comum + [
             'driver' => 'pgsql',
-            'port' => env('RELATORIOS_TEST_PORT', '5432'),
-            'username' => env('RELATORIOS_TEST_USER', get_current_user()),
+            'port' => env('REPORTS_TEST_PORT', '5432'),
+            'username' => env('REPORTS_TEST_USER', get_current_user()),
             'charset' => 'utf8',
             'search_path' => 'public',
             'sslmode' => 'prefer',

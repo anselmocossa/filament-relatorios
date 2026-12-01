@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests\Support;
+namespace Filament\Reports\Tests\Support;
 
-use Filament\Relatorios\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Empresa;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 

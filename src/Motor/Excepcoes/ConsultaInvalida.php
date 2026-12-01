@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Excepcoes;
+namespace Filament\Reports\Motor\Excepcoes;
 
 use RuntimeException;
 

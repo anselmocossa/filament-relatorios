@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Servicos\Exportacao;
+namespace Filament\Reports\Servicos\Exportacao;
 
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Models\Relatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Models\Relatorio;
 use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 

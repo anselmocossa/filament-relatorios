@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
 use Filament\Resources\Pages\ListRecords;
 use Filament\Resources\Resource;

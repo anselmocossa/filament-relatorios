@@ -1,5 +1,5 @@
 {
-    "name": "anselmocossa/filament-relatorios",
+    "name": "anselmocossa/filament-reports",
     "description": "A report centre for Filament panels: a report wizard with table, chart, number and text blocks, automatic data sources from your panel resources, PDF and Excel export, and scheduled e-mails. Single or multi-tenant, on PostgreSQL, SQL Server and SQLite.",
     "keywords": [
         "filament",
@@ -14,7 +14,7 @@
         "excel",
         "multi-tenant"
     ],
-    "homepage": "https://github.com/anselmocossa/filament-relatorios",
+    "homepage": "https://github.com/anselmocossa/filament-reports",
     "license": "MIT",
     "authors": [
         {
@@ -23,9 +23,9 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/anselmocossa/filament-relatorios/issues",
-        "source": "https://github.com/anselmocossa/filament-relatorios",
-        "security": "https://github.com/anselmocossa/filament-relatorios/security/policy"
+        "issues": "https://github.com/anselmocossa/filament-reports/issues",
+        "source": "https://github.com/anselmocossa/filament-reports",
+        "security": "https://github.com/anselmocossa/filament-reports/security/policy"
     },
     "require": {
         "php": "^8.2",
@@ -50,7 +50,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Filament\\Relatorios\\": "src/"
+            "Filament\\Reports\\": "src/"
         },
         "files": [
             "src/Compat/excel.php"
@@ -58,7 +58,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Filament\\Relatorios\\Tests\\": "tests/"
+            "Filament\\Reports\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -74,7 +74,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Filament\\Relatorios\\RelatoriosServiceProvider"
+                "Filament\\Reports\\ReportsServiceProvider"
             ]
         }
     },

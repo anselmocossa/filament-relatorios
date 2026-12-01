@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor\Automatica;
+namespace Filament\Reports\Motor\Automatica;
 
-use Filament\Relatorios\Motor\DTO\RotuloDeRelacao;
+use Filament\Reports\Motor\DTO\RotuloDeRelacao;
 
 /**
  * Uma coluna da lista de um ecra, ja lida e classificada: o que pode ser no

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Ver\Apoio;
+namespace Filament\Reports\Pages\Relatorios\Ver\Apoio;
 
 use Carbon\CarbonImmutable;
 use Filament\QueryBuilder\Models\Scopes\QueryBuilderScope;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
-use Filament\Relatorios\Motor\DTO\DimensaoDeRelatorio;
-use Filament\Relatorios\Motor\ResolucaoDePeriodos;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Motor\DefinicaoDeDominio;
+use Filament\Reports\Motor\DTO\DimensaoDeRelatorio;
+use Filament\Reports\Motor\ResolucaoDePeriodos;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Throwable;

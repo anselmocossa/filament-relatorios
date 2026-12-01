@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Tests;
+namespace Filament\Reports\Tests;
 
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Relatorios\RelatoriosPlugin;
-use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTeste;
-use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTesteResource;
-use Filament\Relatorios\Tests\Support\Automatica\Encomenda;
-use Filament\Relatorios\Tests\Support\Automatica\EncomendaResource;
-use Filament\Relatorios\Tests\Support\Automatica\PoliticaDasEncomendas;
-use Filament\Relatorios\Tests\Support\Automatica\PoliticaDosClientes;
-use Filament\Relatorios\Tests\Support\Automatica\VendaResource;
+use Filament\Reports\ReportsPlugin;
+use Filament\Reports\Tests\Support\Automatica\ClienteDeTeste;
+use Filament\Reports\Tests\Support\Automatica\ClienteDeTesteResource;
+use Filament\Reports\Tests\Support\Automatica\Encomenda;
+use Filament\Reports\Tests\Support\Automatica\EncomendaResource;
+use Filament\Reports\Tests\Support\Automatica\PoliticaDasEncomendas;
+use Filament\Reports\Tests\Support\Automatica\PoliticaDosClientes;
+use Filament\Reports\Tests\Support\Automatica\VendaResource;
 use Illuminate\Support\Facades\Gate;
 
 class TestPanelProvider extends PanelProvider
@@ -26,7 +26,7 @@ class TestPanelProvider extends PanelProvider
             ->path('teste')
             ->login()
             ->resources([EncomendaResource::class, ClienteDeTesteResource::class, VendaResource::class])
-            ->plugin(RelatoriosPlugin::make());
+            ->plugin(ReportsPlugin::make());
     }
 
     public function boot(): void

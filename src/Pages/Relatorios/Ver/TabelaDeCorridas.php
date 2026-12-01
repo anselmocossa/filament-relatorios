@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Pages\Relatorios\Ver;
+namespace Filament\Reports\Pages\Relatorios\Ver;
 
 use Filament\Actions\Action;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Notifications\Notification;
-use Filament\Relatorios\Ligadores\Empresa;
-use Filament\Relatorios\Ligadores\Ficheiros;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
+use Filament\Reports\Ligadores\Empresa;
+use Filament\Reports\Ligadores\Ficheiros;
+use Filament\Reports\Models\CorridaDeRelatorio;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Concerns\InteractsWithSchemas;
 use Filament\Schemas\Contracts\HasSchemas;

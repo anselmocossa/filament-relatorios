@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Filament\Relatorios\Motor;
+namespace Filament\Reports\Motor;
 
 use Filament\QueryBuilder\Forms\Components\RuleBuilder;
 

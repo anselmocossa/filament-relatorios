@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Ligadores\Omissao\EmpresaUnica;
-use Filament\Relatorios\Motor\Automatica\ColunaDoEcra;
-use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
-use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
-use Filament\Relatorios\Motor\Automatica\LeitorDoRecurso;
-use Filament\Relatorios\Motor\DTO\EscolhaDeMetrica;
-use Filament\Relatorios\Motor\DTO\MetricaDeRelatorio;
-use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
-use Filament\Relatorios\Motor\MotorDeConsulta;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTeste;
-use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTesteResource;
-use Filament\Relatorios\Tests\Support\Automatica\Encomenda;
-use Filament\Relatorios\Tests\Support\Automatica\EncomendaResource;
-use Filament\Relatorios\Tests\Support\Automatica\RecursoQueRebenta;
-use Filament\Relatorios\Tests\Support\Automatica\VendaResource;
-use Filament\Relatorios\Tests\Support\Cenario;
+use Filament\Reports\Ligadores\Omissao\EmpresaUnica;
+use Filament\Reports\Motor\Automatica\ColunaDoEcra;
+use Filament\Reports\Motor\Automatica\FonteAutomatica;
+use Filament\Reports\Motor\Automatica\FontesAutomaticas;
+use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
+use Filament\Reports\Motor\DTO\EscolhaDeMetrica;
+use Filament\Reports\Motor\DTO\MetricaDeRelatorio;
+use Filament\Reports\Motor\DTO\PedidoDeConsulta;
+use Filament\Reports\Motor\MotorDeConsulta;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Tests\Support\Automatica\ClienteDeTeste;
+use Filament\Reports\Tests\Support\Automatica\ClienteDeTesteResource;
+use Filament\Reports\Tests\Support\Automatica\Encomenda;
+use Filament\Reports\Tests\Support\Automatica\EncomendaResource;
+use Filament\Reports\Tests\Support\Automatica\RecursoQueRebenta;
+use Filament\Reports\Tests\Support\Automatica\VendaResource;
+use Filament\Reports\Tests\Support\Cenario;
 
 /** @return array<string, ColunaDoEcra> */
 function colunasDasEncomendas(): array

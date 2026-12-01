@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
-use Filament\Relatorios\Enums\TipoBlocoRelatorio;
-use Filament\Relatorios\Enums\TipoRelatorio;
-use Filament\Relatorios\Models\AgendamentoDeRelatorio;
-use Filament\Relatorios\Models\BlocoDeRelatorio;
-use Filament\Relatorios\Models\CorridaDeRelatorio;
-use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\Automatica\DefinicoesDaFonte;
-use Filament\Relatorios\Motor\Excepcoes\FonteDesligada;
-use Filament\Relatorios\Motor\RegistoDeDominios;
-use Filament\Relatorios\Pages\CentroDeRelatorios;
-use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
-use Filament\Relatorios\Pages\Relatorios\Centro\TabelaDoCentro;
-use Filament\Relatorios\Pages\Relatorios\VerRelatorio;
-use Filament\Relatorios\Tests\Support\Automatica\Encomenda;
-use Filament\Relatorios\Tests\Support\Cenario;
-use Filament\Relatorios\Tests\Support\Utilizador;
+use Filament\Reports\Enums\DisponibilidadeRelatorio;
+use Filament\Reports\Enums\TipoBlocoRelatorio;
+use Filament\Reports\Enums\TipoRelatorio;
+use Filament\Reports\Models\AgendamentoDeRelatorio;
+use Filament\Reports\Models\BlocoDeRelatorio;
+use Filament\Reports\Models\CorridaDeRelatorio;
+use Filament\Reports\Models\Relatorio;
+use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
+use Filament\Reports\Motor\Excepcoes\FonteDesligada;
+use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Pages\CentroDeRelatorios;
+use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
+use Filament\Reports\Pages\Relatorios\Centro\TabelaDoCentro;
+use Filament\Reports\Pages\Relatorios\VerRelatorio;
+use Filament\Reports\Tests\Support\Automatica\Encomenda;
+use Filament\Reports\Tests\Support\Cenario;
+use Filament\Reports\Tests\Support\Utilizador;
 use Illuminate\Support\Facades\Mail;
 use Livewire\Livewire;
 
@@ -116,7 +116,7 @@ it('o agendamento com a fonte desligada nao corre, diz porque e volta quando se 
     ]);
     desligarAsEncomendas();
 
-    $this->artisan('relatorios:correr-agendamentos')->assertSuccessful();
+    $this->artisan('reports:run-schedules')->assertSuccessful();
 
     expect(CorridaDeRelatorio::query()->where('relatorio_id', $relatorio->getKey())->count())->toBe(0)
         ->and($agendamento->fresh()->activo)->toBeTrue()
@@ -125,7 +125,7 @@ it('o agendamento com a fonte desligada nao corre, diz porque e volta quando se 
     app(DefinicoesDaFonte::class)->gravar(true, [], []);
     $agendamento->update(['ultima_corrida_em' => null]);
 
-    $this->artisan('relatorios:correr-agendamentos')->assertSuccessful();
+    $this->artisan('reports:run-schedules')->assertSuccessful();
 
     expect(CorridaDeRelatorio::query()->where('relatorio_id', $relatorio->getKey())->value('estado'))->toBe(CorridaDeRelatorio::CONCLUIDA)
         ->and($agendamento->fresh()->pausado_motivo)->toBeNull();
