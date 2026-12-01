@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Filament\Relatorios\Pages\Relatorios\Assistente\Concerns;
 
-use Filament\QueryBuilder\Forms\Components\RuleBuilder;
-use Filament\Relatorios\Motor\MotorDeConsulta;
+use Filament\Relatorios\Compat\ArvoreDeRegras;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Wizard\Step;
@@ -35,11 +34,9 @@ trait ConstroiPassoFiltros
                     $dominio = $dominios === [] ? null : $this->dominioDe($dominios[0]);
 
                     $regras = [
-                        RuleBuilder::make('filtros_relatorio')
+                        ArvoreDeRegras::make('filtros_relatorio')
                             ->label('Filtros do relatório')
                             ->constraints($dominio?->restricoes() ?? [])
-                            ->maxRules(MotorDeConsulta::MAXIMO_DE_REGRAS)
-                            ->maxNestingDepth(MotorDeConsulta::PROFUNDIDADE_MAXIMA)
                             ->live(debounce: 400)
                             ->helperText($dominio === null
                                 ? 'Escolhe pelo menos um bloco com dados no passo anterior para poder filtrar.'
@@ -54,11 +51,9 @@ trait ConstroiPassoFiltros
                                 ->description('Filtros só para os blocos destes dados: o relatório mistura dados diferentes.')
                                 ->collapsible()
                                 ->schema([
-                                    RuleBuilder::make("filtros_por_dominio.{$chave}")
+                                    ArvoreDeRegras::make("filtros_por_dominio.{$chave}")
                                         ->hiddenLabel()
                                         ->constraints($dominio?->restricoes() ?? [])
-                                        ->maxRules(MotorDeConsulta::MAXIMO_DE_REGRAS)
-                                        ->maxNestingDepth(MotorDeConsulta::PROFUNDIDADE_MAXIMA)
                                         ->live(debounce: 400),
                                 ]);
                         })

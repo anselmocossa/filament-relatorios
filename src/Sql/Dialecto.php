@@ -38,6 +38,17 @@ final class Dialecto
 
         $driver ??= self::driver();
 
+        if ($driver === 'sqlite') {
+            // SQLite nao tem DATE_TRUNC. A semana: recua seis dias e avanca
+            // ate a segunda-feira seguinte (ou a propria, se ja for segunda).
+            return match ($unidade) {
+                'day' => "date({$coluna})",
+                'week' => "date({$coluna}, '-6 days', 'weekday 1')",
+                'month' => "date({$coluna}, 'start of month')",
+                'year' => "date({$coluna}, 'start of year')",
+            };
+        }
+
         if ($driver !== 'sqlsrv') {
             return "DATE_TRUNC('{$unidade}', {$coluna})";
         }

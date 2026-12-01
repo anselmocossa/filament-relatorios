@@ -35,7 +35,7 @@ trait ConstroiPassoGeral
                     ->label('Nome')
                     ->required()
                     ->maxLength(120)
-                    ->placeholder('Alunos por sexo'),
+                    ->placeholder('Resumo do mês'),
 
                 Textarea::make('descricao')
                     ->label('Descrição')

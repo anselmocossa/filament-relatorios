@@ -2,6 +2,26 @@
 
 As mudanças do `filament-relatorios`, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [0.1.1] - 2026-12-01
+
+Ensaio num segundo projecto (o demo do Filament: SQLite, Filament 5.6, Laravel 12).
+
+### Adicionado
+- `Dialecto::truncarData()` também em SQLite (dia, semana a começar à segunda, mês e ano).
+
+### Corrigido
+- O assistente dava erro 500 no Filament 5.6: o `maxRules()` e o `maxNestingDepth()` dos filtros só
+  existem nas versões mais novas. Passam por `Compat\ArvoreDeRegras`, e o motor continua a recusar
+  árvores acima dos mesmos limites.
+- Uma tabela de uma fonte simples (sem várias categorias) perdia a categoria ao gravar: a
+  pré-visualização mostrava-a e o relatório saía com uma linha só. Retirar a coluna da categoria
+  também a tira mesmo.
+- Na página do relatório, depois de duas exportações seguidas, as Execuções apareciam duas vezes,
+  os Agendamentos desapareciam e o botão Exportar deixava de abrir: as tabelas embutidas passam a
+  ter chave própria.
+- Os exemplos do assistente vinham do Escola («Alunos por sexo», «capacidade - turmas», «em cada
+  turma»): passam a usar os campos da fonte escolhida.
+
 ## [0.1.0] - 2026-12-01
 
 ### Adicionado

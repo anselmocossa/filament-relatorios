@@ -32,3 +32,19 @@ it('na ligacao actual (Postgres) a expressao corre e da o primeiro dia do mes', 
 
     expect(substr((string) $linha->m, 0, 10))->toBe('2026-12-01');
 });
+
+it('em SQLite corta o dia, a semana (segunda-feira), o mes e o ano', function (string $unidade, string $data, string $esperado): void {
+    config()->set('database.connections.sqlite_teste', ['driver' => 'sqlite', 'database' => ':memory:', 'prefix' => '']);
+
+    $linha = DB::connection('sqlite_teste')
+        ->selectOne('select '.Dialecto::truncarData($unidade, 'd', 'sqlite').' as c from (select ? as d)', [$data]);
+
+    expect((string) $linha->c)->toBe($esperado);
+})->with([
+    ['day', '2026-12-17 15:30:00', '2026-12-17'],
+    ['week', '2026-12-17 15:30:00', '2026-12-14'],
+    ['week', '2026-12-14 08:00:00', '2026-12-14'],
+    ['week', '2026-12-20 23:59:00', '2026-12-14'],
+    ['month', '2026-12-17 15:30:00', '2026-12-01'],
+    ['year', '2026-12-17 15:30:00', '2026-01-01'],
+]);

@@ -1,6 +1,6 @@
 # filament-relatorios
 
-Centro de relatórios para painéis Filament (4 e 5), Laravel 11 a 13, Postgres e SQL Server.
+Centro de relatórios para painéis Filament (4 e 5), Laravel 11 a 13, Postgres e SQL Server (e SQLite, para ensaios).
 
 O utilizador monta relatórios num assistente: blocos de tabela, gráfico, número e texto sobre as
 fontes de dados que o projecto declara. Vê-os no painel, exporta-os em PDF e Excel e agenda o envio
@@ -32,7 +32,7 @@ Cada fonte é uma classe que implementa `Filament\Relatorios\Motor\DefinicaoDeDo
 rótulo, permissão, dimensões, métricas, colunas de data, colunas do detalhe, filtros e a consulta
 base para uma empresa. Regista-se em `config/relatorios.php`, chave `dominios`. Para datas
 agrupadas por dia, semana, mês ou ano, usar `Filament\Relatorios\Sql\Dialecto::truncarData()`, que
-escreve o SQL certo para Postgres e para SQL Server.
+escreve o SQL certo para Postgres, para SQL Server e para SQLite.
 
 ## Ligadores
 

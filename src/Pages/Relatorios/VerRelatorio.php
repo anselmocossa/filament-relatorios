@@ -538,10 +538,15 @@ class VerRelatorio extends Page implements HasForms
                     'categoria' => (string) $this->categoriaDoDetalhe,
                     'de' => $this->data['de'] ?? null,
                     'ate' => $this->data['ate'] ?? null,
-                ]),
+                ])->key('detalhe-da-categoria-'.md5($this->blocoDoDetalhe.'|'.$this->categoriaDoDetalhe)),
             ]);
     }
 
+    /**
+     * Cada tabela embutida leva a sua chave: sem ela o Livewire casa os filhos
+     * pela ordem e, quando a pagina se redesenha (uma exportacao, por exemplo),
+     * troca as Execucoes com os Agendamentos.
+     */
     protected function seccaoDasExecucoes(): Section
     {
         return Section::make('Execuções')
@@ -549,7 +554,8 @@ class VerRelatorio extends Page implements HasForms
             ->columnSpanFull()
             ->collapsible()
             ->schema([
-                EmbeddedTable::make(TabelaDeCorridas::class, ['relatorio' => $this->registo->getKey()]),
+                EmbeddedTable::make(TabelaDeCorridas::class, ['relatorio' => $this->registo->getKey()])
+                    ->key("execucoes-{$this->registo->getKey()}"),
             ]);
     }
 
@@ -561,7 +567,8 @@ class VerRelatorio extends Page implements HasForms
             ->collapsible()
             ->collapsed()
             ->schema([
-                EmbeddedTable::make(TabelaDeAgendamentos::class, ['relatorio' => $this->registo->getKey()]),
+                EmbeddedTable::make(TabelaDeAgendamentos::class, ['relatorio' => $this->registo->getKey()])
+                    ->key("agendamentos-{$this->registo->getKey()}"),
             ]);
     }
 }

@@ -19,7 +19,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
-use Filament\QueryBuilder\Forms\Components\RuleBuilder;
+use Filament\Relatorios\Compat\ArvoreDeRegras;
 use Filament\Relatorios\Enums\TipoBlocoRelatorio;
 use Filament\Relatorios\Enums\TipoRelatorio;
 use Filament\Relatorios\Motor\AgregadosDoBloco;
@@ -33,7 +33,6 @@ use Filament\Relatorios\Motor\Excepcoes\FormulaInsegura;
 use Filament\Relatorios\Motor\FonteDeLinhas;
 use Filament\Relatorios\Motor\FontePronta;
 use Filament\Relatorios\Motor\MedidasDosGraficos;
-use Filament\Relatorios\Motor\MotorDeConsulta;
 use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Livewire;
@@ -277,9 +276,9 @@ trait ConstroiPassoBlocos
                 ->columns(2)
                 ->live()
                 ->afterStateUpdated(fn (Get $get, Set $set) => $this->actualizarColunasApresentadas($get, $set))
-                ->helperText('Cada combinação dos campos escolhidos gera uma linha. Exemplo: Turma e Disciplina gera uma linha por disciplina em cada turma.')
+                ->helperText(fn (Get $get): string => $this->ajudaDasLinhas((string) $get('dominio')))
                 ->hidden()
-                ->dehydratedWhenHidden(fn (Get $get): bool => $this->eTabelaDeLinhas($get))
+                ->dehydratedWhenHidden(fn (Get $get): bool => $this->usaPainelDeCampos($get))
                 ->required(fn (Get $get): bool => $this->eTabelaDeLinhas($get) && blank($get('campos_de_linha')) && blank($get('agregados'))),
 
             CheckboxList::make('colunas')
@@ -311,7 +310,7 @@ trait ConstroiPassoBlocos
             $this->filtrosAvancadosDoEditor(),
 
             Section::make('Colunas calculadas')
-                ->description('Fórmulas sobre as métricas destes dados: + − * / e parênteses. Por exemplo: capacidade - turmas')
+                ->description(fn (Get $get): string => $this->ajudaDasFormulas((string) $get('dominio')))
                 ->collapsible()
                 ->collapsed()
                 ->visible(fn (Get $get): bool => $get('tipo') === TipoBlocoRelatorio::Tabela->value && ! $this->eBlocoDeRanking($get) && blank($get('campos_de_linha')))
@@ -458,7 +457,7 @@ trait ConstroiPassoBlocos
                     ->live()
                     ->dehydratedWhenHidden()
                     ->visible(fn (Get $get): bool => (bool) $get('ranking'))
-                    ->helperText('Sem nada, o lugar conta na lista toda. Com a turma, recomeça em 1.º em cada turma.')
+                    ->helperText(fn (Get $get): string => $this->ajudaDoLugar($get))
                     ->afterStateUpdated(fn (Get $get, Set $set) => $this->actualizarColunasApresentadas($get, $set)),
             ]);
     }
@@ -474,6 +473,38 @@ trait ConstroiPassoBlocos
         $metricas = $this->opcoesDeMetrica((string) $get('dominio'));
 
         return array_intersect_key($metricas, array_flip(array_filter($get->array('colunas'), 'is_string')));
+    }
+
+    /**
+     * As ajudas dao o exemplo com os campos da propria fonte, para fazerem
+     * sentido em qualquer projecto.
+     */
+    private function ajudaDasLinhas(string $dominio): string
+    {
+        $ajuda = 'Cada combinação dos campos escolhidos gera uma linha.';
+        [$primeiro, $segundo] = array_pad(array_values($this->opcoesDeDimensao($dominio)), 2, null);
+
+        if ($primeiro === null || $segundo === null) {
+            return $ajuda;
+        }
+
+        return $ajuda." Exemplo: {$primeiro} e {$segundo} gera uma linha por ".mb_strtolower($segundo).' em cada '.mb_strtolower($primeiro).'.';
+    }
+
+    private function ajudaDasFormulas(string $dominio): string
+    {
+        $ajuda = 'Fórmulas sobre as métricas destes dados: + − * / e parênteses.';
+        $campos = array_values($this->dominioDe($dominio)?->camposCalculaveis() ?? []);
+
+        return count($campos) < 2 ? $ajuda : $ajuda." Por exemplo: {$campos[0]} - {$campos[1]}";
+    }
+
+    private function ajudaDoLugar(Get $get): string
+    {
+        $ajuda = 'Sem nada, o lugar conta na lista toda.';
+        $grupo = array_values($this->gruposParaOLugar($get))[0] ?? null;
+
+        return $grupo === null ? $ajuda : $ajuda." Com «{$grupo}», recomeça em 1.º em cada ".mb_strtolower($grupo).'.';
     }
 
     /** @return array<string, string> */
@@ -553,6 +584,12 @@ trait ConstroiPassoBlocos
         } else {
             foreach (['dimensoes', 'colunas', 'colunas_de_nomes'] as $campo) {
                 $set($campo, array_values(array_diff($get->array($campo), [$coluna])));
+            }
+
+            // Numa fonte simples a coluna da categoria chama-se "dimensao" e a
+            // escolha esta guardada em "dimensoes" com a chave verdadeira.
+            if ($coluna === 'dimensao' && ! $this->eFonte($get('dominio'))) {
+                $set('dimensoes', []);
             }
 
             if ($coluna === 'dimensao' || $coluna === $get('dimensao')) {
@@ -673,7 +710,11 @@ trait ConstroiPassoBlocos
         if ($this->eFonte($fonte)) {
             $this->alterarCampoDoEditor($caminho, 'dimensoes', $dimensoes);
         } else {
+            // Numa fonte simples a tabela tem uma so categoria. Vai tambem para
+            // "dimensoes": o campo "dimensao" vive na seccao do grafico, que na
+            // tabela esta escondida, e o que esta dentro dela nao se grava.
             $this->alterarCampoDoEditor($caminho, 'dimensao', $dimensoes[0] ?? null);
+            $this->alterarCampoDoEditor($caminho, 'dimensoes', array_slice($dimensoes, 0, 1));
         }
 
         $this->alterarCampoDoEditor($caminho, 'colunas', $medidas);
@@ -1044,11 +1085,9 @@ trait ConstroiPassoBlocos
                     ->modalSubmitActionLabel('Concluído')
                     ->fillForm(fn (Get $get): array => ['regras' => $get->array('filtros_do_bloco')])
                     ->schema(fn (Get $get): array => [
-                        RuleBuilder::make('regras')
+                        ArvoreDeRegras::make('regras')
                             ->hiddenLabel()
-                            ->constraints($this->dominioDe($get('dominio'))?->restricoes() ?? [])
-                            ->maxRules(MotorDeConsulta::MAXIMO_DE_REGRAS)
-                            ->maxNestingDepth(MotorDeConsulta::PROFUNDIDADE_MAXIMA),
+                            ->constraints($this->dominioDe($get('dominio'))?->restricoes() ?? []),
                     ])
                     ->action(fn (array $data, Set $set) => $set('filtros_do_bloco', (array) ($data['regras'] ?? []))),
             ])
