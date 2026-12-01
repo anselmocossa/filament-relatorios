@@ -101,6 +101,9 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
                     ->tooltip(fn (Relatorio $record): ?string => mb_strlen((string) $record->descricao) > self::DESCRICAO_CURTA
                         ? (string) $record->descricao
                         : null)
+                    // Parte a linha: sem isto o nome e a descricao empurram as
+                    // accoes (Abrir, Editar) para fora do contentor do painel.
+                    ->wrap()
                     ->weight('medium'),
 
                 TextColumn::make('dominios')

@@ -108,12 +108,32 @@ trait ConstroiPassoBlocos
 
         if ($tipoDoBloco === TipoBlocoRelatorio::Grafico->value) {
             $set('blocos', [$this->graficoAPartirDoBloco($primeiro)]);
+        } else {
+            $primeiro['tipo'] = $tipoDoBloco;
+            $set('blocos', [$primeiro]);
+        }
 
+        $this->preencherOsCamposDosBlocos();
+    }
+
+    /**
+     * Um bloco posto com $set nao passa pela hidratacao do Repeater: os
+     * campos que faltam no estado nao existem para o Livewire e, no browser,
+     * nao se ligam (Entangle Error). A fonte escolhida nunca chegava ao
+     * servidor e a categoria ficava bloqueada. Preenche cada bloco como o
+     * "Adicionar bloco" faz: o que ja tem fica, o que falta nasce a null.
+     */
+    private function preencherOsCamposDosBlocos(): void
+    {
+        $repetidor = $this->form->getComponent('blocos', withHidden: true);
+
+        if (! $repetidor instanceof Repeater) {
             return;
         }
 
-        $primeiro['tipo'] = $tipoDoBloco;
-        $set('blocos', [$primeiro]);
+        foreach ((array) $repetidor->getRawState() as $chave => $bloco) {
+            $repetidor->getChildSchema($chave)?->fill(is_array($bloco) ? $bloco : []);
+        }
     }
 
     /**

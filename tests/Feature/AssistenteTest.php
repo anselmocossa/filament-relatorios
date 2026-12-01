@@ -93,3 +93,21 @@ it('as ajudas do assistente usam os campos da fonte e nao os do Escola', functio
         ->assertDontSee('em cada turma')
         ->assertDontSee('capacidade - turmas');
 });
+
+it('mudar o tipo do relatorio para grafico ou tabela cria o bloco com todos os campos', function (string $tipo): void {
+    $this->actingAs(Cenario::conta());
+
+    // No browser, um campo do bloco sem chave no estado nao se liga ao
+    // Livewire (Entangle Error): a fonte escolhida nunca chegava ao servidor
+    // e a categoria ficava bloqueada.
+    $bloco = collect(Livewire::test(AssistenteDeRelatorio::class)
+        ->set('data.tipo', $tipo)
+        ->get('data.blocos'))->first();
+
+    expect($bloco)->toBeArray()
+        ->and($bloco)->toHaveKeys(['titulo', 'dominio', 'dimensao', 'metrica']);
+
+    if ($tipo === TipoRelatorio::Grafico->value) {
+        expect($bloco)->toHaveKeys(['metrica_secundaria', 'ordenar_grafico']);
+    }
+})->with([TipoRelatorio::Grafico->value, TipoRelatorio::Tabela->value]);

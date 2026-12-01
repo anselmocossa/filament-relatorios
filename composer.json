@@ -1,22 +1,32 @@
 {
     "name": "anselmocossa/filament-relatorios",
-    "description": "Centro de relatorios para paineis Filament: assistente de relatorios, quadros de blocos (tabelas, graficos, numeros), exportacao PDF e Excel, agendamentos por email. Funciona com uma ou varias empresas, em Postgres e SQL Server.",
+    "description": "A report centre for Filament panels: a report wizard with table, chart, number and text blocks, automatic data sources from your panel resources, PDF and Excel export, and scheduled e-mails. Single or multi-tenant, on PostgreSQL, SQL Server and SQLite.",
     "keywords": [
         "filament",
         "filament-plugin",
         "laravel",
-        "relatorios",
         "reports",
-        "report-builder"
+        "report-builder",
+        "reporting",
+        "dashboard",
+        "charts",
+        "pdf",
+        "excel",
+        "multi-tenant"
     ],
     "homepage": "https://github.com/anselmocossa/filament-relatorios",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Anselmo Cossa",
             "role": "Developer"
         }
     ],
+    "support": {
+        "issues": "https://github.com/anselmocossa/filament-relatorios/issues",
+        "source": "https://github.com/anselmocossa/filament-relatorios",
+        "security": "https://github.com/anselmocossa/filament-relatorios/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "barryvdh/laravel-dompdf": "^3.1",
@@ -36,7 +46,7 @@
         "spatie/laravel-permission": "^6.0|^7.0|^8.0"
     },
     "suggest": {
-        "spatie/laravel-permission": "Para mostrar relatorios so a certos papeis (disponibilidade \"Visivel para os papeis\")."
+        "spatie/laravel-permission": "Required to show a report only to chosen roles (the \"roles\" audience)."
     },
     "autoload": {
         "psr-4": {

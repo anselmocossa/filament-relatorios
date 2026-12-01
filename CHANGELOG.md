@@ -1,85 +1,110 @@
 # Changelog
 
-As mudanças do `filament-relatorios`, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+All notable changes to `filament-relatorios` are documented in this file, in the
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
+[Semantic Versioning](https://semver.org/).
+
+## [0.2.1] - 2026-12-01
+
+First public release on Packagist and GitHub.
+
+### Added
+- MIT license, security policy (`SECURITY.md`) and an English README with installation,
+  data sources, bindings, permissions and configuration.
+- Screenshots taken on the Filament demo, in the `art` folder.
+- `.gitattributes`, so the Composer package ships without tests and screenshots.
+
+### Fixed
+- In the wizard, choosing "Gráfico" or "Tabela" as the report type left the block's
+  "Categoria" field disabled and filled the browser console with Livewire "Entangle Error"
+  messages. The block was set without its child fields; it is now filled the same way as
+  "Adicionar bloco".
+- In the report centre, a long name or description pushed the row actions ("Abrir",
+  "Editar") out of the panel. The name column now wraps.
 
 ## [0.2.0] - 2026-12-01
 
-A fonte automática: os ecrãs do painel servem de fonte aos relatórios, sem escrever código.
+Automatic sources: the panel's own screens become report sources, with no code.
 
-### Adicionado
-- Cada recurso do painel com página de lista é uma fonte (`auto:` mais o slug do recurso), com as
-  colunas que a lista mostra: datas (dia, semana, mês e ano), medidas (soma, média, mínimo e
-  máximo), categorias (texto, booleano, enum, relação `pertence a`) e o detalhe. Há sempre a
-  Contagem. Vê a fonte quem pode abrir o ecrã (`canViewAny` do recurso).
-- Ficam de fora: colunas calculadas no ecrã, atributos `$hidden`, json e binários, recursos de
-  pacotes (salvo em `incluir`) e os ecrãs cuja tabela não se monta (com o motivo no log).
-- Uma fonte declarada à mão ganha à automática do mesmo modelo (contrato opcional `TemModelo`).
-- Isolamento: com empresas e uma tabela com `tenant_id`, a consulta e os rótulos das relações
-  filtram pela empresa pedida de forma explícita.
-- Config `fonte_automatica`: ligar ou desligar, `modelos.incluir` e `modelos.excluir`,
-  `colunas_escondidas` (para todos os modelos e por modelo). É o tecto: o administrador nunca o
-  passa.
-- Ecrã «Definições dos relatórios» (botão no centro, permissão `View:DefinicoesDosRelatorios`):
-  por empresa, ligar ou desligar tudo, os ecrãs que entram e as colunas escondidas, pela ordem do
-  menu.
-- O passo da fonte do assistente agrupa as fontes: «Fontes da casa» e depois os grupos do menu,
-  com o número de colunas.
-- Um relatório cuja fonte foi desligada fica na lista com o aviso, sem Abrir, Editar nem
-  Duplicar; os agendamentos não correm, guardam o motivo e retomam quando a fonte volta.
-- Migração `definicoes_de_relatorios`; `blocos_relatorio.dominio` passa a 80 caracteres.
+### Added
+- Every panel resource with a list page is a source (`auto:` plus the resource slug), with the
+  columns its table shows: dates (day, week, month and year), measures (sum, average, minimum and
+  maximum), categories (text, boolean, enum, `belongsTo` relation) and drill-down columns. There
+  is always a count. Only users who can open the screen see the source (the resource's
+  `canViewAny()`).
+- Left out: columns computed on screen, `$hidden` attributes, JSON and binary columns, resources
+  from other packages (unless listed in `incluir`) and screens whose table cannot be built (the
+  reason goes to the log).
+- A declared source wins over the automatic source of the same model (optional `TemModelo`
+  contract).
+- Tenant isolation: with tenants and a table that has `tenant_id`, the query and the relation
+  labels are filtered by the requested tenant explicitly.
+- `fonte_automatica` config: on or off, `modelos.incluir` and `modelos.excluir`,
+  `colunas_escondidas` (for every model and per model). It is the ceiling: an administrator can
+  never go past it.
+- "Definições dos relatórios" screen (button in the centre, `View:DefinicoesDosRelatorios`
+  permission): per tenant, turn everything on or off, choose the screens that take part and the
+  hidden columns, in menu order.
+- The wizard's source step groups the sources: "Fontes da casa" first, then the menu groups, with
+  the column count.
+- A report whose source was turned off stays in the list with a warning, without Open, Edit or
+  Duplicate; its schedules do not run, record the reason and resume when the source comes back.
+- `definicoes_de_relatorios` migration; `blocos_relatorio.dominio` grows to 80 characters.
+- SQL Server: the label subquery of a relation uses `TOP 1` (`Dialecto::umValor`) and the
+  average of integers is no longer truncated (`Dialecto::media`). Covered by unit tests.
+- The test suite also runs on SQL Server with `RELATORIOS_TEST_DRIVER=sqlsrv`.
 
-- SQL Server: a subconsulta do rótulo de uma relação usa `TOP 1` (`Dialecto::umValor`) e a média
-  de inteiros não sai truncada (`Dialecto::media`). Testado à unidade; a prova numa base SQL Server
-  fica para a Gasnac.
-- Os testes correm também em SQL Server com `RELATORIOS_TEST_DRIVER=sqlsrv`.
+### Changed
+- Filament 5 only (`filament/filament: ^5.0`): the settings screen uses Filament 5 components.
 
-### Mudado
-- Só Filament 5 (`filament/filament: ^5.0`): nenhum projecto da casa usa o 4 e o ecrã das
-  definições usa componentes do 5.
-
-### Corrigido
-- A secção «Coluna de data por tipo de dados» do assistente aparecia vazia quando nenhuma fonte
-  tinha mais do que uma data.
+### Fixed
+- The wizard's "Coluna de data por tipo de dados" section was empty when no source had more than
+  one date column.
 
 ## [0.1.1] - 2026-12-01
 
-Ensaio num segundo projecto (o demo do Filament: SQLite, Filament 5.6, Laravel 12).
+Tried on a second project (the Filament demo: SQLite, Filament 5.6, Laravel 12).
 
-### Adicionado
-- `Dialecto::truncarData()` também em SQLite (dia, semana a começar à segunda, mês e ano).
+### Added
+- `Dialecto::truncarData()` also on SQLite (day, week starting on Monday, month and year).
 
-### Corrigido
-- O assistente dava erro 500 no Filament 5.6: o `maxRules()` e o `maxNestingDepth()` dos filtros só
-  existem nas versões mais novas. Passam por `Compat\ArvoreDeRegras`, e o motor continua a recusar
-  árvores acima dos mesmos limites.
-- Uma tabela de uma fonte simples (sem várias categorias) perdia a categoria ao gravar: a
-  pré-visualização mostrava-a e o relatório saía com uma linha só. Retirar a coluna da categoria
-  também a tira mesmo.
-- Na página do relatório, depois de duas exportações seguidas, as Execuções apareciam duas vezes,
-  os Agendamentos desapareciam e o botão Exportar deixava de abrir: as tabelas embutidas passam a
-  ter chave própria.
-- Os exemplos do assistente vinham do Escola («Alunos por sexo», «capacidade - turmas», «em cada
-  turma»): passam a usar os campos da fonte escolhida.
+### Fixed
+- The wizard returned a 500 error on Filament 5.6: `maxRules()` and `maxNestingDepth()` of the
+  filters only exist in newer versions. They now go through `Compat\ArvoreDeRegras`, and the
+  engine still rejects rule trees above the same limits.
+- A table on a simple source (a single category) lost its category on save: the preview showed
+  it and the report came out with a single row. Removing the category column now removes it.
+- On the report page, after two exports in a row, the runs table showed twice, the schedules
+  disappeared and the Export button stopped opening: the embedded tables now have their own keys.
+- The wizard's examples came from the school product ("Alunos por sexo", "capacidade - turmas"):
+  they now use the fields of the chosen source.
 
 ## [0.1.0] - 2026-12-01
 
-### Adicionado
-- O centro de relatórios do Escola passa a pacote: centro, assistente, página do relatório,
-  recurso dos relatórios guardados, widgets, motor de consulta, exportação PDF e Excel,
-  agendamentos por email e poda das corridas.
-- Ligadores para o que muda de projecto para projecto (empresa, módulos, ficheiros, cabeçalho dos
-  documentos, períodos, regra de aprovação), cada um com uma omissão que funciona sem configurar.
-- `Dialecto::truncarData()` para agrupar datas em Postgres e em SQL Server.
-- Uma migração publicável e portável com as cinco tabelas.
-- Funciona com o Excel 3.1 e o 4.
+### Added
+- The report centre of the school product becomes a package: centre, wizard, report page,
+  saved-reports resource, widgets, query engine, PDF and Excel export, e-mail schedules and
+  pruning of old runs.
+- Bindings for what changes between projects (tenant, modules, files, document header,
+  periods, approval rule), each with a default that works without configuration.
+- `Dialecto::truncarData()` to group dates on PostgreSQL and SQL Server.
+- A publishable, portable migration with the five tables.
+- Works with Laravel Excel 3.1 and 4.
 
-### Corrigido
-- O Excel exportado ia para o disco por omissão e não para o disco das exportações.
-- A medida «Aprovação» oferecia-se sem regra para a calcular.
-- O «Lugar» das tabelas não tinha interruptor no assistente: passa a secção «Lugar» com
-  «Mostrar o lugar», a medida e o grupo onde recomeça (a coluna Lugar fica em primeiro).
-- O ano e as outras categorias saíam com espaço de milhares («2 026»): uma categoria sai como vem.
-- A descrição comprida enchia a lista do centro: corta aos 80 caracteres e fica inteira na dica.
-- O gestor de colunas das tabelas de pré-visualização do assistente enchia a consola com
-  «column is not defined»: na pré-visualização as colunas escolhem-se no formulário e a tabela
-  sai sem gestor; no relatório gravado o gestor fica.
+### Fixed
+- The exported Excel went to the default disk instead of the exports disk.
+- The "Aprovação" measure was offered without a rule to compute it.
+- The rank ("Lugar") of tables had no switch in the wizard: it is now a "Lugar" section with
+  "Mostrar o lugar", the measure and the group where it restarts (the rank column comes first).
+- Years and other categories came out with a thousands separator ("2 026"): a category is shown
+  as it comes.
+- A long description filled the centre's list: it is cut at 80 characters and shown in full in
+  the tooltip.
+- The column manager of the wizard's preview tables filled the console with "column is not
+  defined": in the preview the columns are chosen in the form and the table has no manager; the
+  saved report keeps it.
+
+[0.2.1]: https://github.com/anselmocossa/filament-relatorios/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/anselmocossa/filament-relatorios/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/anselmocossa/filament-relatorios/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/anselmocossa/filament-relatorios/releases/tag/v0.1.0
