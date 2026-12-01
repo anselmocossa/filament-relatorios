@@ -100,6 +100,18 @@ class VerRelatorio extends Page implements HasForms
             abort(404);
         }
 
+        if ($this->fontesDesligadasDe($registo) !== [] && in_array($this->fontesDesligadasDe($registo)[0], $this->registo()->chavesNaLista(), true)) {
+            Notification::make()
+                ->title('A fonte deste relatório está desligada')
+                ->body('O ecrã de onde vêm os dados foi desligado nas Definições dos relatórios. O relatório volta a abrir quando se ligar de novo.')
+                ->warning()
+                ->send();
+
+            $this->redirect(CentroDeRelatorios::getUrl());
+
+            return;
+        }
+
         if (! $this->podeVerRelatorio($registo, auth()->user())) {
             abort(403, 'Sem acesso a este relatório.');
         }

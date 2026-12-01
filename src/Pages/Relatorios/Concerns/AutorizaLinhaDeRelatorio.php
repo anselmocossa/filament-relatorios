@@ -8,7 +8,6 @@ use Filament\Relatorios\Acesso;
 use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
 use Filament\Relatorios\Ligadores\Empresa;
 use Filament\Relatorios\Models\Relatorio;
-use Filament\Relatorios\Motor\DefinicaoDeDominio;
 use Filament\Relatorios\Motor\RegistoDeDominios;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
@@ -55,6 +54,20 @@ trait AutorizaLinhaDeRelatorio
             ->unique()
             ->values()
             ->all();
+    }
+
+    /**
+     * As fontes automaticas do relatorio que estao desligadas: o relatorio
+     * fica na lista, com o aviso, e nao executa.
+     *
+     * @return list<string>
+     */
+    protected function fontesDesligadasDe(Relatorio $relatorio): array
+    {
+        return array_values(array_filter(
+            $this->dominiosDoRelatorio($relatorio),
+            fn (string $chave): bool => $this->registo()->desligada($chave),
+        ));
     }
 
     protected function podeVerRelatorio(Relatorio $relatorio, ?Authenticatable $quem): bool
@@ -144,9 +157,9 @@ trait AutorizaLinhaDeRelatorio
      */
     protected function filtrarPorDominios(Builder $consulta): Builder
     {
-        $autorizados = $this->registo()->disponiveis()
-            ->map(fn (DefinicaoDeDominio $dominio): string => $dominio->chave())
-            ->all();
+        // As fontes que a conta pode usar, mais as automaticas desligadas
+        // cujo ecra ela abre: esses relatorios ficam, com o aviso.
+        $autorizados = $this->registo()->chavesNaLista();
 
         return $consulta->whereDoesntHave('blocos', function (Builder $blocos) use ($autorizados): void {
             $blocos->whereNotNull('dominio')

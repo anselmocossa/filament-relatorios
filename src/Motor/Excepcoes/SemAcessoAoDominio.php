@@ -10,4 +10,4 @@ use RuntimeException;
  * Falha fechada do portao: dominio desconhecido, modulo desligado na escola
  * ou permissao em falta.
  */
-final class SemAcessoAoDominio extends RuntimeException {}
+class SemAcessoAoDominio extends RuntimeException {}

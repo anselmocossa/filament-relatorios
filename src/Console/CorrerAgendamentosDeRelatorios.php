@@ -145,6 +145,22 @@ final class CorrerAgendamentosDeRelatorios extends Command
             return false;
         }
 
+        // Fonte automatica desligada: o agendamento nao corre neste dia e fica
+        // o motivo; volta sozinho quando a fonte se ligar de novo (nao pausa).
+        $desligadas = $relatorio->blocos->pluck('dominio')->filter()->unique()
+            ->filter(fn (string $chave): bool => $registo->desligada($chave));
+
+        if ($desligadas->isNotEmpty()) {
+            $agendamento->update(['ultima_corrida_em' => now(), 'pausado_motivo' => 'A fonte deste relatório está desligada.']);
+
+            Log::info('[Relatórios] Agendamento sem correr: a fonte do relatório está desligada.', [
+                'agendamento' => $agendamento->getKey(),
+                'fontes' => $desligadas->values()->all(),
+            ]);
+
+            return false;
+        }
+
         if (! $this->donoAindaTemAcesso($relatorio, $registo, $dono)) {
             $motivo = 'Deixou de ter acesso a uns dados usados por este relatório.';
 
@@ -165,7 +181,7 @@ final class CorrerAgendamentosDeRelatorios extends Command
             (int) $dono->getAuthIdentifier(),
         );
 
-        $agendamento->update(['ultima_corrida_em' => now()]);
+        $agendamento->update(['ultima_corrida_em' => now(), 'pausado_motivo' => null]);
 
         if ($corrida->estado !== CorridaDeRelatorio::CONCLUIDA) {
             Notification::make()

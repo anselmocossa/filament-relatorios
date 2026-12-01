@@ -221,7 +221,7 @@ trait ConstroiPassoBlocos
                 ->label(fn (Get $get): string => $get('tipo') === TipoBlocoRelatorio::Grafico->value ? 'Tabela' : 'Fonte de dados')
                 ->placeholder(fn (Get $get): ?string => $get('tipo') === TipoBlocoRelatorio::Grafico->value ? 'Escolher tabela' : null)
                 ->searchable()
-                ->options(fn (Get $get): array => $this->opcoesDeDominio($get('dominio')))
+                ->options(fn (Get $get): array => $this->opcoesDeDominioAgrupadas($get('dominio')))
                 ->native(false)
                 ->live()
                 ->visible(fn (Get $get): bool => $get('tipo') !== TipoBlocoRelatorio::Texto->value && ! $this->usaPainelDeCampos($get))
@@ -647,6 +647,7 @@ trait ConstroiPassoBlocos
                 return [
                     'caminho' => $component->getContainer()->getStatePath(),
                     'tabelas' => $this->opcoesDeDominio(),
+                    'gruposDeTabelas' => $this->opcoesDeDominioAgrupadas(),
                     'fonte' => $fonte,
                     'descricao' => $this->dominioDe($fonte)?->descricao(),
                     'campos' => $this->camposSeleccionaveis($fonte),

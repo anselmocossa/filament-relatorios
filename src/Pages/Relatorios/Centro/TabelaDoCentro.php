@@ -15,6 +15,8 @@ use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
 use Filament\Relatorios\Enums\TipoRelatorio;
 use Filament\Relatorios\Models\BlocoDeRelatorio;
 use Filament\Relatorios\Models\Relatorio;
+use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
+use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
 use Filament\Relatorios\Motor\DefinicaoDeDominio;
 use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
 use Filament\Relatorios\Pages\Relatorios\Concerns\AutorizaLinhaDeRelatorio;
@@ -104,9 +106,10 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
                 TextColumn::make('dominios')
                     ->label('Dados')
                     ->state(fn (Relatorio $record): array => $this->dominiosDoRelatorio($record))
-                    ->formatStateUsing(fn (string $state): string => $this->registo()->encontrar($state)?->rotulo() ?? $state)
+                    ->formatStateUsing(fn (string $state): string => $this->rotuloDaFonte($state))
                     ->badge()
-                    ->color('gray')
+                    ->color(fn (string $state): string => $this->registo()->desligada($state) ? 'warning' : 'gray')
+                    ->tooltip(fn (Relatorio $record): ?string => $this->avisoDeFonteDesligada($record))
                     ->separator(','),
 
                 TextColumn::make('tipo')
@@ -271,17 +274,54 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
             ->label('Abrir')
             ->color('primary')
             ->icon('heroicon-o-play')
+            ->visible(fn (Relatorio $record): bool => $this->fontesDesligadasDe($record) === [])
             ->url(fn (Relatorio $record): string => VerRelatorio::getUrl(['relatorio' => $record->getKey()]));
     }
 
-    /** Visivel a quem o fez OU a quem gere relatorios; nunca ligado a disponibilidade. */
+    /** O rotulo da fonte; a automatica desligada leva o aviso no proprio rotulo. */
+    protected function rotuloDaFonte(string $chave): string
+    {
+        $fonte = $this->registo()->encontrar($chave);
+
+        if ($fonte !== null) {
+            return $fonte->rotulo();
+        }
+
+        $recurso = app(FontesAutomaticas::class)->recursoDaChave($chave);
+
+        if ($recurso === null) {
+            return $chave;
+        }
+
+        return (new FonteAutomatica($recurso, []))->rotulo().': fonte desligada';
+    }
+
+    protected function avisoDeFonteDesligada(Relatorio $relatorio): ?string
+    {
+        $desligadas = $this->fontesDesligadasDe($relatorio);
+
+        if ($desligadas === []) {
+            return null;
+        }
+
+        $ecras = array_map(fn (string $chave): string => str_replace(': fonte desligada', '', $this->rotuloDaFonte($chave)), $desligadas);
+
+        return 'O ecrã '.implode(', ', $ecras).' foi desligado nas Definições dos relatórios. O relatório não executa até se ligar de novo.';
+    }
+
+    /**
+     * Visivel a quem o fez OU a quem gere relatorios; nunca ligado a
+     * disponibilidade. Com a fonte desligada nao se edita: o assistente nao
+     * mostra a fonte e gravar estragava o bloco. Apagar continua.
+     */
     protected function accaoDeEditar(): Action
     {
         return Action::make('editar')
             ->label('Editar')
             ->color('gray')
             ->icon('heroicon-o-pencil-square')
-            ->visible(fn (Relatorio $record): bool => $this->podeEditarRelatorio($record, auth()->user()))
+            ->visible(fn (Relatorio $record): bool => $this->podeEditarRelatorio($record, auth()->user())
+                && $this->fontesDesligadasDe($record) === [])
             ->url(fn (Relatorio $record): string => AssistenteDeRelatorio::getUrl(['relatorio' => $record->getKey()]));
     }
 
@@ -297,7 +337,8 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
             ->label('Duplicar')
             ->color('gray')
             ->icon('heroicon-o-document-duplicate')
-            ->visible(fn (Relatorio $record): bool => $this->podeEditarRelatorio($record, auth()->user()))
+            ->visible(fn (Relatorio $record): bool => $this->podeEditarRelatorio($record, auth()->user())
+                && $this->fontesDesligadasDe($record) === [])
             ->action(function (Relatorio $record): void {
                 $copia = $this->duplicar($record);
 

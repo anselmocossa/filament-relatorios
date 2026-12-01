@@ -7,6 +7,14 @@ namespace Filament\Relatorios\Tests;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Relatorios\RelatoriosPlugin;
+use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTeste;
+use Filament\Relatorios\Tests\Support\Automatica\ClienteDeTesteResource;
+use Filament\Relatorios\Tests\Support\Automatica\Encomenda;
+use Filament\Relatorios\Tests\Support\Automatica\EncomendaResource;
+use Filament\Relatorios\Tests\Support\Automatica\PoliticaDasEncomendas;
+use Filament\Relatorios\Tests\Support\Automatica\PoliticaDosClientes;
+use Filament\Relatorios\Tests\Support\Automatica\VendaResource;
+use Illuminate\Support\Facades\Gate;
 
 class TestPanelProvider extends PanelProvider
 {
@@ -17,6 +25,13 @@ class TestPanelProvider extends PanelProvider
             ->default()
             ->path('teste')
             ->login()
+            ->resources([EncomendaResource::class, ClienteDeTesteResource::class, VendaResource::class])
             ->plugin(RelatoriosPlugin::make());
+    }
+
+    public function boot(): void
+    {
+        Gate::policy(Encomenda::class, PoliticaDasEncomendas::class);
+        Gate::policy(ClienteDeTeste::class, PoliticaDosClientes::class);
     }
 }

@@ -12,6 +12,7 @@ use Filament\Relatorios\Motor\DTO\PedidoDeConsulta;
 use Filament\Relatorios\Motor\DTO\PedidoDePeriodo;
 use Filament\Relatorios\Motor\Excepcoes\ConsultaInvalida;
 use Filament\Relatorios\Motor\Excepcoes\PeriodoPorResponder;
+use Filament\Relatorios\Sql\Dialecto;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
@@ -320,9 +321,12 @@ final class MotorDeConsulta
             $ligacoes[] = $tenantId;
         }
 
-        $subconsulta = "(SELECT {$relacao->expressaoDoRotulo} FROM {$relacao->tabela} "
-            ."WHERE {$relacao->tabela}.{$relacao->chaveDoDono} = {$colunaBase}{$clausulaDaEscola} "
-            .'LIMIT 1)';
+        $subconsulta = Dialecto::umValor(
+            $relacao->expressaoDoRotulo,
+            $relacao->tabela,
+            "{$relacao->tabela}.{$relacao->chaveDoDono} = {$colunaBase}{$clausulaDaEscola}",
+            Dialecto::driver($consulta->getConnection()->getName()),
+        );
 
         $ligacoes[] = $relacao->rotuloVazio;
 
@@ -339,7 +343,7 @@ final class MotorDeConsulta
     {
         return match ($agregacao) {
             MetricaDeRelatorio::SOMA => "SUM({$coluna})",
-            MetricaDeRelatorio::MEDIA => "AVG({$coluna})",
+            MetricaDeRelatorio::MEDIA => Dialecto::media($coluna),
             MetricaDeRelatorio::CONTAR => "COUNT({$coluna})",
             MetricaDeRelatorio::MINIMO => "MIN({$coluna})",
             MetricaDeRelatorio::MAXIMO => "MAX({$coluna})",

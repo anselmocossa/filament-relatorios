@@ -42,6 +42,8 @@
         .rel-editor-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
         .rel-editor-list { min-width: 100%; width: max-content; }
         .rel-editor-list li + li { margin-block-start: .18rem; }
+        .rel-editor-list .rel-editor-group { color: var(--rel-muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: .55rem .5rem .15rem; }
+        .rel-editor-list .rel-editor-group:first-child { padding-block-start: .1rem; }
         .rel-editor button, .rel-editor input[type="search"] {
             border: 1px solid var(--rel-border);
             border-radius: 7px;
@@ -133,13 +135,18 @@
             <h4>Tabelas</h4>
             <nav class="rel-editor-scroll" tabindex="0" aria-label="Navegar pelas tabelas">
                 <ul class="rel-editor-list">
-                    @foreach ($tabelas as $chave => $rotulo)
-                        <li>
-                            <button type="button" class="rel-table" aria-pressed="{{ $chave === $fonte ? 'true' : 'false' }}"
-                                wire:loading.attr="disabled" wire:click="seleccionarFonteDoEditor(@js($caminho), @js($chave))">
-                                {{ $rotulo }}
-                            </button>
-                        </li>
+                    @foreach (($gruposDeTabelas ?? $tabelas) as $grupo => $opcoes)
+                        @if (is_array($opcoes))
+                            <li class="rel-editor-group" role="presentation">{{ $grupo }}</li>
+                        @endif
+                        @foreach ((is_array($opcoes) ? $opcoes : [$grupo => $opcoes]) as $chave => $rotulo)
+                            <li>
+                                <button type="button" class="rel-table" aria-pressed="{{ $chave === $fonte ? 'true' : 'false' }}"
+                                    wire:loading.attr="disabled" wire:click="seleccionarFonteDoEditor(@js($caminho), @js($chave))">
+                                    {{ $rotulo }}
+                                </button>
+                            </li>
+                        @endforeach
                     @endforeach
                 </ul>
             </nav>

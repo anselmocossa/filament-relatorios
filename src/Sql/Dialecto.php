@@ -63,4 +63,35 @@ final class Dialecto
             'year' => "DATEFROMPARTS(YEAR({$coluna}), 1, 1)",
         };
     }
+
+    /**
+     * Uma subconsulta que devolve um so valor (o rotulo de uma relacao): o
+     * SQL Server nao conhece LIMIT e pede TOP 1. A expressao, a tabela e a
+     * condicao sao SQL fixo de quem programa a fonte, nunca do pedido.
+     */
+    public static function umValor(string $expressao, string $tabela, string $condicao, ?string $driver = null): string
+    {
+        $driver ??= self::driver();
+
+        if ($driver === 'sqlsrv') {
+            return "(SELECT TOP 1 {$expressao} FROM {$tabela} WHERE {$condicao})";
+        }
+
+        return "(SELECT {$expressao} FROM {$tabela} WHERE {$condicao} LIMIT 1)";
+    }
+
+    /**
+     * A media de uma coluna. No SQL Server a media de inteiros e inteira
+     * (AVG de 1 e 2 da 1): converte-se antes de agregar.
+     */
+    public static function media(string $coluna, ?string $driver = null): string
+    {
+        $driver ??= self::driver();
+
+        if ($driver === 'sqlsrv') {
+            return "AVG(CAST({$coluna} AS float))";
+        }
+
+        return "AVG({$coluna})";
+    }
 }

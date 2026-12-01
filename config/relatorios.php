@@ -14,6 +14,35 @@ return [
     'dominios' => [],
 
     /*
+    | A fonte automatica: cada ecra (recurso) dos paineis com o plugin passa a
+    | ser uma fonte de dados, com as colunas que a lista do ecra mostra, e so
+    | a ve quem pode abrir o ecra. Uma fonte declarada com o mesmo modelo
+    | ganha a automatica.
+    |
+    | Isto e o tecto do programador; a empresa escolhe dentro dele no ecra
+    | Definicoes dos relatorios, sem nunca o passar.
+    |
+    |   ligada              false desliga tudo, para todas as empresas
+    |   modelos.incluir     so estes modelos (ou recursos); vazio e todos os do
+    |                       projecto (os ecras de pacotes, como o Shield, so
+    |                       entram se o recurso estiver aqui)
+    |   modelos.excluir     nunca estes modelos (ou recursos)
+    |   colunas_escondidas  colunas que nunca saem: '*' em todos os modelos,
+    |                       ou a classe do modelo => [colunas]
+    */
+
+    'fonte_automatica' => [
+        'ligada' => true,
+        'modelos' => [
+            'incluir' => [],
+            'excluir' => [],
+        ],
+        'colunas_escondidas' => [
+            '*' => ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'],
+        ],
+    ],
+
+    /*
     | Os ligadores: o que o centro pergunta ao projecto. Cada chave e o nome do
     | contrato em Filament\Relatorios\Ligadores; vazio usa a omissao do plugin.
     |
@@ -50,6 +79,7 @@ return [
         'pode_tudo' => 'super_admin',
         'ver_centro' => 'View:CentroDeRelatorios',
         'gerir' => 'Gerir:Relatorio',
+        'definicoes' => 'View:DefinicoesDosRelatorios',
     ],
 
     /* O fuso das datas dos relatorios. Vazio: o app.timezone. */

@@ -60,7 +60,10 @@ trait ConstroiPassoDatas
 
                 Section::make('Coluna de data por tipo de dados')
                     ->collapsible()
-                    ->visible(fn (Get $get): bool => filled($get('datas.periodo')))
+                    // So aparece quando ha o que escolher: um dominio com mais
+                    // do que uma coluna de data.
+                    ->visible(fn (Get $get): bool => filled($get('datas.periodo'))
+                        && $this->colunasDeDataPorDominio((array) ($get('blocos') ?? [])) !== [])
                     ->schema(fn (Get $get): array => $this->colunasDeDataPorDominio((array) ($get('blocos') ?? [])))
                     ->columns(2),
             ]);

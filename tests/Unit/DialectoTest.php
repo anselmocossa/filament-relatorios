@@ -48,3 +48,18 @@ it('em SQLite corta o dia, a semana (segunda-feira), o mes e o ano', function (s
     ['month', '2026-12-17 15:30:00', '2026-12-01'],
     ['year', '2026-12-17 15:30:00', '2026-01-01'],
 ]);
+
+it('a subconsulta de um so valor usa TOP 1 em SQL Server e LIMIT 1 nos outros', function (): void {
+    expect(Dialecto::umValor('nome', 'clientes', 'clientes.id = transaccoes.cliente_id', 'sqlsrv'))
+        ->toBe('(SELECT TOP 1 nome FROM clientes WHERE clientes.id = transaccoes.cliente_id)')
+        ->and(Dialecto::umValor('nome', 'clientes', 'clientes.id = vendas.cliente_id', 'pgsql'))
+        ->toBe('(SELECT nome FROM clientes WHERE clientes.id = vendas.cliente_id LIMIT 1)')
+        ->and(Dialecto::umValor('nome', 'clientes', 'clientes.id = vendas.cliente_id', 'sqlite'))
+        ->toBe('(SELECT nome FROM clientes WHERE clientes.id = vendas.cliente_id LIMIT 1)');
+});
+
+it('a media de inteiros nao sai truncada em SQL Server', function (): void {
+    expect(Dialecto::media('quantidade', 'sqlsrv'))->toBe('AVG(CAST(quantidade AS float))')
+        ->and(Dialecto::media('quantidade', 'pgsql'))->toBe('AVG(quantidade)')
+        ->and(Dialecto::media('quantidade', 'sqlite'))->toBe('AVG(quantidade)');
+});

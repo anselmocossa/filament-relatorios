@@ -7,6 +7,7 @@ namespace Filament\Relatorios\Pages\Relatorios;
 use Filament\Actions\Action;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
+use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Relatorios\Acesso;
 use Filament\Relatorios\Enums\DisponibilidadeRelatorio;
@@ -16,6 +17,8 @@ use Filament\Relatorios\Ligadores\Empresa;
 use Filament\Relatorios\Models\BlocoDeRelatorio;
 use Filament\Relatorios\Models\Relatorio;
 use Filament\Relatorios\Motor\AgregadosDoBloco;
+use Filament\Relatorios\Motor\Automatica\FonteAutomatica;
+use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
 use Filament\Relatorios\Motor\DefinicaoDeDominio;
 use Filament\Relatorios\Motor\FontePronta;
 use Filament\Relatorios\Motor\RegistoDeDominios;
@@ -86,6 +89,20 @@ class AssistenteDeRelatorio extends Page implements HasForms
 
             if ($this->registo === null) {
                 abort(404);
+            }
+
+            // Com a fonte desligada o assistente nao a mostra e gravar
+            // estragava o bloco: volta ao centro, como o Abrir.
+            if ($this->temFonteDesligada($this->registo)) {
+                Notification::make()
+                    ->title('A fonte deste relatório está desligada')
+                    ->body('O ecrã de onde vêm os dados foi desligado nas Definições dos relatórios. O relatório volta a editar-se quando se ligar de novo.')
+                    ->warning()
+                    ->send();
+
+                $this->redirect(CentroDeRelatorios::getUrl());
+
+                return;
             }
         }
 
@@ -160,6 +177,14 @@ class AssistenteDeRelatorio extends Page implements HasForms
         return app(RegistoDeDominios::class);
     }
 
+    private function temFonteDesligada(Relatorio $relatorio): bool
+    {
+        return $relatorio->blocos
+            ->pluck('dominio')
+            ->filter(fn (?string $chave): bool => filled($chave))
+            ->contains(fn (string $chave): bool => $this->registoDeDominios()->desligada($chave));
+    }
+
     protected function empresa(): string
     {
         return app(Empresa::class)->id();
@@ -172,6 +197,40 @@ class AssistenteDeRelatorio extends Page implements HasForms
             ->filter(fn (DefinicaoDeDominio $dominio): bool => ! ($dominio instanceof FontePronta) || $dominio->chave() === $actual)
             ->mapWithKeys(fn (DefinicaoDeDominio $d): array => [$d->chave() => $d->rotulo()])
             ->all();
+    }
+
+    /**
+     * As mesmas fontes, para mostrar: as declaradas em «Fontes da casa» e as
+     * dos ecras agrupadas como no menu, com as colunas que cada uma da. Sem
+     * fontes automaticas, a lista simples de sempre.
+     *
+     * @return array<string, string|array<string, string>>
+     */
+    protected function opcoesDeDominioAgrupadas(?string $actual = null): array
+    {
+        $opcoes = $this->opcoesDeDominio($actual);
+        $fontes = $this->registoDeDominios()->disponiveis()
+            ->filter(fn (DefinicaoDeDominio $dominio): bool => array_key_exists($dominio->chave(), $opcoes));
+
+        if (! $fontes->contains(fn (DefinicaoDeDominio $dominio): bool => $dominio instanceof FonteAutomatica)) {
+            return $opcoes;
+        }
+
+        $grupos = [];
+
+        foreach ($fontes as $dominio) {
+            if (! $dominio instanceof FonteAutomatica) {
+                $grupos['Fontes da casa'][$dominio->chave()] = $dominio->rotulo();
+            }
+        }
+
+        $automaticas = $fontes->filter(fn (DefinicaoDeDominio $dominio): bool => $dominio instanceof FonteAutomatica);
+
+        foreach (FontesAutomaticas::pelaOrdemDoMenu($automaticas) as $fonte) {
+            $grupos[$fonte->grupoParaMostrar()][$fonte->chave()] = $fonte->rotuloComColunas();
+        }
+
+        return $grupos;
     }
 
     /**

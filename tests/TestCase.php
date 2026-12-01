@@ -25,8 +25,9 @@ use Orchestra\Testbench\TestCase as BaseTestCase;
 use Spatie\Permission\PermissionServiceProvider;
 
 /**
- * Os testes correm em Postgres (base propria, RELATORIOS_TEST_DB), nunca em
- * SQLite: o SQLite esconde erros que o Postgres da.
+ * Os testes correm em Postgres (base propria, RELATORIOS_TEST_DB), ou em SQL
+ * Server com RELATORIOS_TEST_DRIVER=sqlsrv; nunca em SQLite: o SQLite esconde
+ * erros que o Postgres da.
  */
 abstract class TestCase extends BaseTestCase
 {
@@ -62,22 +63,47 @@ abstract class TestCase extends BaseTestCase
         $app['config']->set('app.name', 'Empresa de Teste');
         $app['config']->set('session.driver', 'array');
         $app['config']->set('database.default', 'testing');
-        $app['config']->set('database.connections.testing', [
-            'driver' => 'pgsql',
-            'host' => env('RELATORIOS_TEST_HOST', '127.0.0.1'),
-            'port' => env('RELATORIOS_TEST_PORT', '5432'),
-            'database' => env('RELATORIOS_TEST_DB', 'relatorios_plugin_test'),
-            'username' => env('RELATORIOS_TEST_USER', get_current_user()),
-            'password' => env('RELATORIOS_TEST_PASSWORD', ''),
-            'charset' => 'utf8',
-            'prefix' => '',
-            'search_path' => 'public',
-            'sslmode' => 'prefer',
-        ]);
+        $app['config']->set('database.connections.testing', self::ligacaoDeTeste());
         $app['config']->set('permission.testing', true);
         $app['config']->set('auth.defaults.guard', 'web');
         $app['config']->set('auth.guards.web', ['driver' => 'session', 'provider' => 'users']);
         $app['config']->set('auth.providers.users', ['driver' => 'eloquent', 'model' => Utilizador::class]);
+    }
+
+    /**
+     * Postgres por omissao; RELATORIOS_TEST_DRIVER=sqlsrv corre a mesma
+     * bateria em SQL Server (as credenciais vem do ambiente, nunca de um
+     * ficheiro).
+     *
+     * @return array<string, mixed>
+     */
+    private static function ligacaoDeTeste(): array
+    {
+        $comum = [
+            'host' => env('RELATORIOS_TEST_HOST', '127.0.0.1'),
+            'database' => env('RELATORIOS_TEST_DB', 'relatorios_plugin_test'),
+            'password' => env('RELATORIOS_TEST_PASSWORD', ''),
+            'prefix' => '',
+        ];
+
+        if (env('RELATORIOS_TEST_DRIVER') === 'sqlsrv') {
+            return $comum + [
+                'driver' => 'sqlsrv',
+                'port' => env('RELATORIOS_TEST_PORT', '1433'),
+                'username' => env('RELATORIOS_TEST_USER', 'sa'),
+                'charset' => 'utf8',
+                'trust_server_certificate' => true,
+            ];
+        }
+
+        return $comum + [
+            'driver' => 'pgsql',
+            'port' => env('RELATORIOS_TEST_PORT', '5432'),
+            'username' => env('RELATORIOS_TEST_USER', get_current_user()),
+            'charset' => 'utf8',
+            'search_path' => 'public',
+            'sslmode' => 'prefer',
+        ];
     }
 
     protected function defineDatabaseMigrations(): void

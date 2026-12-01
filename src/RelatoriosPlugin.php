@@ -7,6 +7,7 @@ namespace Filament\Relatorios;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Relatorios\Pages\CentroDeRelatorios;
+use Filament\Relatorios\Pages\DefinicoesDosRelatorios;
 use Filament\Relatorios\Pages\Relatorios\AssistenteDeRelatorio;
 use Filament\Relatorios\Pages\Relatorios\Centro\TabelaDoCentro;
 use Filament\Relatorios\Pages\Relatorios\Ver\TabelaDeAgendamentos;
@@ -38,6 +39,9 @@ class RelatoriosPlugin implements Plugin
 
     /** @var class-string<RelatorioResource> */
     protected string $recurso = RelatorioResource::class;
+
+    /** @var class-string<DefinicoesDosRelatorios> */
+    protected string $definicoes = DefinicoesDosRelatorios::class;
 
     public static function make(): static
     {
@@ -73,6 +77,14 @@ class RelatoriosPlugin implements Plugin
         return $this;
     }
 
+    /** @param  class-string<DefinicoesDosRelatorios>  $classe */
+    public function definicoes(string $classe): static
+    {
+        $this->definicoes = $classe;
+
+        return $this;
+    }
+
     /** @param  class-string<RelatorioResource>  $classe */
     public function recurso(string $classe): static
     {
@@ -85,7 +97,7 @@ class RelatoriosPlugin implements Plugin
     {
         // Uma subclasse que o painel ja descobriu na pasta do projecto nao se
         // regista duas vezes (daria duas rotas com o mesmo nome).
-        $panel->pages(array_values(array_diff([$this->centro, $this->assistente, $this->ver], $panel->getPages())));
+        $panel->pages(array_values(array_diff([$this->centro, $this->assistente, $this->ver, $this->definicoes], $panel->getPages())));
         $panel->resources(array_values(array_diff([$this->recurso], $panel->getResources())));
         $panel->widgets(array_values(array_diff([
             GraficoDoRelatorio::class,

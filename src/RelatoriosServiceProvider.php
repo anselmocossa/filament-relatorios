@@ -18,6 +18,10 @@ use Filament\Relatorios\Ligadores\Omissao\SemRegraDeAprovacao;
 use Filament\Relatorios\Ligadores\Omissao\TodosOsModulos;
 use Filament\Relatorios\Ligadores\Periodos;
 use Filament\Relatorios\Ligadores\RegraDeAprovacao;
+use Filament\Relatorios\Motor\Automatica\ClassificadorDeColunas;
+use Filament\Relatorios\Motor\Automatica\DefinicoesDaFonte;
+use Filament\Relatorios\Motor\Automatica\FontesAutomaticas;
+use Filament\Relatorios\Motor\Automatica\LeitorDoRecurso;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -43,7 +47,10 @@ class RelatoriosServiceProvider extends PackageServiceProvider
             ->name(static::$name)
             ->hasConfigFile()
             ->hasViews(static::$name)
-            ->hasMigration('2026_10_28_210000_criar_tabelas_dos_relatorios')
+            ->hasMigrations([
+                '2026_10_28_210000_criar_tabelas_dos_relatorios',
+                '2026_12_01_120000_criar_definicoes_dos_relatorios',
+            ])
             ->hasCommands([
                 CorrerAgendamentosDeRelatorios::class,
                 PodarCorridasDeRelatorios::class,
@@ -59,5 +66,12 @@ class RelatoriosServiceProvider extends PackageServiceProvider
                 return $app->make($classe);
             });
         }
+
+        // A fonte automatica le o esquema e monta as tabelas dos ecras: uma
+        // vez por pedido (ou por trabalho na fila), nunca por chamada.
+        $this->app->scoped(ClassificadorDeColunas::class);
+        $this->app->scoped(LeitorDoRecurso::class);
+        $this->app->scoped(DefinicoesDaFonte::class);
+        $this->app->scoped(FontesAutomaticas::class);
     }
 }

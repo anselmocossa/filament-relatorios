@@ -76,6 +76,12 @@ class CentroDeRelatorios extends Page
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('definicoes')
+                ->label('Definições')
+                ->color('gray')
+                ->icon('heroicon-o-adjustments-horizontal')
+                ->url(fn (): string => DefinicoesDosRelatorios::getUrl())
+                ->visible(fn (): bool => DefinicoesDosRelatorios::podeDefinir(auth()->user())),
             Action::make('novo_relatorio')
                 ->label('Novo relatório')
                 ->color('success')
