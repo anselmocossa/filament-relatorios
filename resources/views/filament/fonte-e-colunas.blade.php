@@ -1,24 +1,25 @@
 @once
     <style>
+        /* As cores sao as do painel (primary e gray do Filament), nunca uma paleta propria. */
         .rel-editor {
-            --rel-border: #dae4db;
-            --rel-muted: #53675e;
-            --rel-active: #164d39;
+            --rel-border: var(--gray-200, #e5e7eb);
+            --rel-muted: var(--gray-500, #6b7280);
+            --rel-active: var(--primary-600, #2563eb);
             --rel-bg: #fff;
-            --rel-subtle: #f8faf7;
-            --rel-selected: #e8f2eb;
+            --rel-subtle: var(--gray-50, #f9fafb);
+            --rel-selected: color-mix(in oklab, var(--primary-500, #3b82f6) 10%, transparent);
             background: var(--rel-bg);
             border: 1px solid var(--rel-border);
             border-radius: 15px;
             overflow: hidden;
         }
         .dark .rel-editor {
-            --rel-border: #354940;
-            --rel-muted: #b0c4b9;
-            --rel-active: #9addbe;
-            --rel-bg: #1b2420;
-            --rel-subtle: #202d27;
-            --rel-selected: #264b3a;
+            --rel-border: color-mix(in oklab, #fff 10%, transparent);
+            --rel-muted: var(--gray-400, #9ca3af);
+            --rel-active: var(--primary-400, #60a5fa);
+            --rel-bg: var(--gray-900, #111827);
+            --rel-subtle: color-mix(in oklab, #fff 3%, transparent);
+            --rel-selected: color-mix(in oklab, var(--primary-400, #60a5fa) 15%, transparent);
         }
         .rel-editor-header {
             display: flex;

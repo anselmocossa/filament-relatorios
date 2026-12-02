@@ -4,6 +4,17 @@ All notable changes to `filament-reports` are documented in this file, in the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-02
+
+First stable release. From here on the public names (package, namespace, plugin class, config
+keys, commands, routes and publish tags) follow semantic versioning: they only change in a new
+major version. There are no breaking changes from 0.3.0.
+
+### Fixed
+- In the wizard's "Fonte e colunas" step, the selected source and the checkboxes were always
+  green, whatever the panel's colours: the step had its own palette. It now uses the panel's
+  `primary` and `gray` colours, in light and dark mode.
+
 ## [0.3.0] - 2026-12-01
 
 The package is renamed to English. This is a breaking release: update the names below.
@@ -138,6 +149,7 @@ Tried on a second project (the Filament demo: SQLite, Filament 5.6, Laravel 12).
   defined": in the preview the columns are chosen in the form and the table has no manager; the
   saved report keeps it.
 
+[1.0.0]: https://github.com/anselmocossa/filament-reports/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/anselmocossa/filament-reports/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/anselmocossa/filament-reports/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/anselmocossa/filament-reports/compare/v0.1.1...v0.2.0

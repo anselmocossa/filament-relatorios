@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.2.x   | Yes, fixes and security advisories |
-| < 0.2   | No |
+| 1.x     | Yes, fixes and security advisories |
+| < 1.0   | No |
 
 Fixes land on the latest minor release. Please upgrade before reporting something you found on an older version.
 
