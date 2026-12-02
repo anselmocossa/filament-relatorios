@@ -31,10 +31,13 @@ It started as the report centre of a school management product and runs in produ
 *A dashboard ("Painel") mixing number, line, donut and bar blocks, and a declared source with an automatic one.*
 
 ![PDF export](art/export-pdf.png)
-*The PDF that dashboard exports: the header, the numbers and the charts first, then the values behind each chart.*
+*The PDF that dashboard exports: the company header (logo, name and a three-line subtitle), the numbers and the charts first, then the values behind each chart.*
 
 ![Excel export](art/export-excel.png)
-*The Excel export of the same dashboard, opened in Microsoft Excel: a summary sheet, native Excel charts and one sheet per block with its values.*
+*The Excel export of the same dashboard, opened in Microsoft Excel: the same header with the logo, a summary sheet, native Excel charts and one sheet per block with its values.*
+
+![Document header settings](art/settings-header.png)
+*Each company sets its document header: the name, a subtitle with bold, italic and underline, and the logo (the system's, another one, or none).*
 
 ![Report settings](art/settings.png)
 *Per-tenant settings: turn the automatic source on or off, choose which screens take part and which columns stay hidden.*
@@ -50,6 +53,7 @@ It started as the report centre of a school management product and runs in produ
 - **Dates and periods**: today, yesterday, last 7 days, this month, last month, this quarter, this year, a fixed range or "ask when opening", plus periods of your own (a school year, a fiscal year) through a binding.
 - **Drill-down**: open the records behind any row.
 - **Exports**: PDF (dompdf) and Excel (Laravel Excel 3.1 or 4), generated on the queue and kept as runs per report.
+- **Document header**: each company sets the name, a short rich subtitle and the logo of its PDF and Excel documents; the logo is the panel's by default.
 - **Schedules**: send a report by e-mail daily, weekly or monthly, as PDF or Excel.
 - **Audiences**: private, the whole organisation (anyone with access to the data used), or chosen roles.
 - **Single or multi-tenant**: works with one company or many; every query is scoped to the tenant explicitly.
@@ -167,6 +171,7 @@ A method wins over the same key in `config/reports.php`, and anything you do not
 | `userModel(string $model)` | `utilizador` | User model for authors and recipients |
 | `singleTenantId(string $id)` | `empresa_unica` | Tenant id when the project has a single company |
 | `tenantLabel(string $label)` | `textos.empresa` | The word for "company" in the interface (a school, a shop) |
+| `companyName()`, `companySubtitle()`, `companyLogo()`, `headerSettings()` | `cabecalho.*` | The [document header](#document-header) when the company saves none, and whether the screen shows its section |
 | `centerPage()`, `wizardPage()`, `reportPage()`, `settingsPage()`, `resource()` | n/a | Replace a page or the resource, see [Customization](#customization) |
 
 ## Data sources
@@ -300,6 +305,39 @@ What each method gives the wizard:
 
 Use `Filament\Reports\Sql\Dialecto::truncarData()` for date grouping: it writes the right SQL for PostgreSQL, SQL Server and SQLite.
 
+## Document header
+
+Every PDF and Excel export opens with a header: the logo, the company name, the report title and
+a subtitle of up to three lines (an address, a tax number, a phone). An administrator sets it per
+tenant in the **Cabeçalho dos documentos** section of the **Definições dos relatórios** screen:
+
+- **Nome da empresa**: empty uses the name of the system;
+- **Subtítulo**: a small rich editor with bold, italic, underline, undo and redo. Each paragraph
+  is one line; anything beyond these marks is stripped before it is saved;
+- **Logótipo**: *Do sistema* (the panel's `brandLogo`, shown next to the option), *Outro
+  logótipo* (a PNG or JPG up to 1 MB, kept on the exports disk) or *Sem logótipo*.
+
+What the company does not save comes from the plugin, and then from the tenant name and the
+panel logo:
+
+```php
+ReportsPlugin::make()
+    ->companyName('Loja Central')
+    ->companySubtitle("Av. 25 de Setembro, 1230, Maputo\n<b>NUIT</b> 400 123 456")
+    ->companyLogo('images/letterhead-logo.png') // null: the panel logo; false: no logo
+    ->headerSettings(); // false hides the section from the screen
+```
+
+The subtitle takes plain text (one line per line break) or HTML with `<b>`, `<i>` and `<u>`. The
+logo is a path or URL inside `public`; remote images are never fetched.
+
+In Excel the logo sits in A1 with the name and the title beside it, and each subtitle line gets a
+row of its own before the data. Excel only embeds PNG, JPG, GIF and WebP: an SVG logo goes into
+the PDF, and the Excel shows the name alone (the screen says so and suggests uploading a PNG).
+
+The section belongs to the default header binding. If you replace `CabecalhoDosDocumentos` with a
+class of your own, that class decides the header and the section is hidden.
+
 ## Bindings
 
 Everything the centre asks your project goes through a binding in `Filament\Reports\Ligadores`. Each has a default; to replace one, pass your class to the plugin method or point its key in `reports.ligadores` to it.
@@ -309,7 +347,7 @@ Everything the centre asks your project goes through a binding in `Filament\Repo
 | `Empresa` | `tenant()` | Current tenant, tenant scoping and filling | A single company (`EmpresaUnica`) |
 | `Modulos` | `modules()` | Whether a source's module is on | Every module on |
 | `Ficheiros` | `files()` | Disk and folder for exported files | `reports.disco`, one folder per tenant |
-| `CabecalhoDosDocumentos` | `documentHeader()` | Name, subtitle and logo on PDF and Excel | The application name |
+| `CabecalhoDosDocumentos` | `documentHeader()` | Name, subtitle and logo on PDF and Excel | What the company saves on the settings screen, then the plugin, then the tenant name and the panel logo |
 | `Periodos` | `periods()` | Periods of your own (a school year, a fiscal year) | None beyond the built-in ones |
 | `RegraDeAprovacao` | `approvalRule()` | The "pass rate" measure | None (the measure is not offered) |
 
@@ -350,6 +388,9 @@ The published `config/reports.php` also holds these keys. Each one has a plugin 
 | `corridas_guardadas` | `keepRuns()` | `30` | Export runs kept per report |
 | `linhas_por_bloco` | `rowsPerBlock()` | `50` | Row ceiling a table block shows at once |
 | `letra_dos_graficos` | `chartFont()` | dompdf's | TrueType font for charts in PDF |
+| `cabecalho.nome`, `cabecalho.subtitulo` | `companyName()`, `companySubtitle()` | `null` | Header name and subtitle when the company saves none |
+| `cabecalho.logotipo` | `companyLogo()` | `null` (the panel logo) | Header logo; `false` for none |
+| `cabecalho.no_ecra` | `headerSettings()` | `true` | Show the header section on the settings screen |
 
 ## Customization
 

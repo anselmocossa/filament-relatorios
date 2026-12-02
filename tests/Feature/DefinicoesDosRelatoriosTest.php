@@ -92,14 +92,18 @@ it('desligar o interruptor geral guarda as escolhas de cada ecra para quando se 
         ->and($linha->fontes_desligadas)->toBe(['auto:cliente-de-testes']);
 });
 
-it('desligada pelo programador: o ecra explica e nao deixa ligar', function (): void {
+it('desligada pelo programador: o ecra explica e nao deixa ligar; o Guardar fica so para o cabecalho', function (): void {
     config()->set('reports.fonte_automatica.ligada', false);
     $this->actingAs(contaDasDefinicoes());
 
     Livewire::test(DefinicoesDosRelatorios::class)
         ->assertSee('A fonte automática está desligada neste sistema.')
         ->assertFormFieldIsDisabled('ligada')
-        ->assertActionHidden('guardar');
+        ->assertActionVisible('guardar');
+
+    config()->set('reports.cabecalho.no_ecra', false);
+
+    Livewire::test(DefinicoesDosRelatorios::class)->assertActionHidden('guardar');
 });
 
 it('o assistente mostra as fontes da casa e os ecras agrupados como no menu', function (): void {

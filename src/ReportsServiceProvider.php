@@ -22,6 +22,7 @@ use Filament\Reports\Motor\Automatica\ClassificadorDeColunas;
 use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
 use Filament\Reports\Motor\Automatica\FontesAutomaticas;
 use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
+use Filament\Reports\Servicos\Cabecalho\DefinicoesDoCabecalho;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
@@ -50,6 +51,7 @@ class ReportsServiceProvider extends PackageServiceProvider
             ->hasMigrations([
                 '2026_10_28_210000_criar_tabelas_dos_relatorios',
                 '2026_12_01_120000_criar_definicoes_dos_relatorios',
+                '2026_12_02_120000_acrescentar_cabecalho_as_definicoes_dos_relatorios',
             ])
             ->hasCommands([
                 CorrerAgendamentosDeRelatorios::class,
@@ -73,5 +75,6 @@ class ReportsServiceProvider extends PackageServiceProvider
         $this->app->scoped(LeitorDoRecurso::class);
         $this->app->scoped(DefinicoesDaFonte::class);
         $this->app->scoped(FontesAutomaticas::class);
+        $this->app->scoped(DefinicoesDoCabecalho::class);
     }
 }

@@ -4,18 +4,29 @@ declare(strict_types=1);
 
 namespace Filament\Reports\Pages;
 
+use Closure;
 use Filament\Actions\Action;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\RichEditor\RichEditorDocumentNormalizer;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Reports\Acesso;
+use Filament\Reports\Ligadores\CabecalhoDosDocumentos;
+use Filament\Reports\Ligadores\Omissao\CabecalhoSimples;
 use Filament\Reports\Motor\Automatica\DefinicoesDaFonte;
 use Filament\Reports\Motor\Automatica\FontesAutomaticas;
 use Filament\Reports\Motor\Automatica\LeitorDoRecurso;
 use Filament\Reports\Motor\RegistoDeDominios;
+use Filament\Reports\Servicos\Cabecalho\DefinicoesDoCabecalho;
+use Filament\Reports\Servicos\Cabecalho\Logotipo;
+use Filament\Reports\Servicos\Cabecalho\Subtitulo;
 use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Components\Callout;
 use Filament\Schemas\Components\Component;
@@ -28,12 +39,14 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\FontWeight;
 use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Support\HtmlString;
 
 /**
- * As definicoes dos relatorios de uma empresa: se os ecras do painel servem
- * de fonte, que ecras entram e que colunas ficam de fora. A empresa escolhe
- * dentro do tecto do programador (config relatorios.fonte_automatica), nunca
- * acima dele.
+ * As definicoes dos relatorios de uma empresa: o cabecalho dos documentos
+ * (nome, subtitulo e logotipo do PDF e do Excel), se os ecras do painel servem
+ * de fonte, que ecras entram e que colunas ficam de fora. Nas fontes a empresa
+ * escolhe dentro do tecto do programador (config reports.fonte_automatica),
+ * nunca acima dele.
  *
  * Os ecras vao no estado do formulario por indice (f0, f1...): as chaves das
  * fontes (auto:slug) tem dois pontos e barras, que nao servem de caminho.
@@ -53,6 +66,9 @@ class DefinicoesDosRelatorios extends Page implements HasForms
 
     /** @var list<array{chave: string, rotulo: string, grupo: string, colunas: array<string, string>, doProgramador: array<string, string>}>|null */
     private ?array $ecras = null;
+
+    /** @var array{0: Logotipo|null}|null o logotipo do sistema, lido uma vez por pedido */
+    private ?array $logotipoDoSistema = null;
 
     public static function canAccess(): bool
     {
@@ -91,6 +107,7 @@ class DefinicoesDosRelatorios extends Page implements HasForms
         }
 
         $this->form->fill([
+            'cabecalho' => app(DefinicoesDoCabecalho::class)->da(DefinicoesDoCabecalho::empresaActual()),
             'ligada' => $linha?->fonte_automatica ?? true,
             'fontes' => $fontes,
             'escondidas' => $escondidas,
@@ -111,6 +128,8 @@ class DefinicoesDosRelatorios extends Page implements HasForms
         return $schema
             ->statePath('data')
             ->components([
+                $this->seccaoDoCabecalho(),
+
                 Callout::make('A fonte automática está desligada neste sistema.')
                     ->description('Foi desligada na configuração do sistema pelo programador. Para a ligar, é preciso pedir à equipa técnica.')
                     ->warning()
@@ -139,26 +158,40 @@ class DefinicoesDosRelatorios extends Page implements HasForms
             Action::make('guardar')
                 ->label('Guardar')
                 ->color('primary')
-                ->visible(fn (): bool => app(DefinicoesDaFonte::class)->ligadaPeloProgramador())
+                ->visible(fn (): bool => app(DefinicoesDaFonte::class)->ligadaPeloProgramador() || app(DefinicoesDoCabecalho::class)->noEcra())
                 ->action(fn () => $this->guardar()),
         ];
     }
 
     /**
-     * Grava as escolhas desta empresa. So passa o que o tecto deixa: ecras
-     * candidatos e colunas desses ecras; o resto do pedido e ignorado.
+     * Grava as escolhas desta empresa: o cabecalho, quando a seccao aparece, e
+     * as fontes, quando o programador as deixa. Nas fontes so passa o que o
+     * tecto deixa: ecras candidatos e colunas desses ecras; o resto do pedido
+     * e ignorado.
      */
     public function guardar(): void
     {
         abort_unless(static::podeDefinir(auth()->user()), 403);
 
         $definicoes = app(DefinicoesDaFonte::class);
+        $cabecalho = app(DefinicoesDoCabecalho::class);
 
-        if (! $definicoes->ligadaPeloProgramador()) {
+        if (! $definicoes->ligadaPeloProgramador() && ! $cabecalho->noEcra()) {
             return;
         }
 
         $estado = $this->form->getState();
+
+        if ($cabecalho->noEcra()) {
+            $cabecalho->gravar(DefinicoesDoCabecalho::empresaActual(), (array) ($estado['cabecalho'] ?? []), auth()->user());
+        }
+
+        if (! $definicoes->ligadaPeloProgramador()) {
+            Notification::make()->title('Definições guardadas')->success()->send();
+
+            return;
+        }
+
         // Os ecras e as colunas leem-se do estado cru: com o interruptor geral
         // desligado a seccao dos ecras esta escondida e o getState() salta-a
         // inteira (as escolhas perdiam-se), e as colunas vivem na janela, fora
@@ -184,6 +217,118 @@ class DefinicoesDosRelatorios extends Page implements HasForms
         app(RegistoDeDominios::class)->esquecer();
 
         Notification::make()->title('Definições guardadas')->success()->send();
+    }
+
+    /**
+     * O nome, o subtitulo e o logotipo do PDF e do Excel. So aparece com o
+     * cabecalho da omissao (CabecalhoSimples): um projecto com o seu proprio
+     * ligador ja decide o cabecalho no codigo.
+     */
+    private function seccaoDoCabecalho(): Section
+    {
+        return Section::make('Cabeçalho dos documentos')
+            ->description('O nome, o subtítulo e o logótipo que aparecem no topo do PDF e do Excel.')
+            ->statePath('cabecalho')
+            ->visible(fn (): bool => app(DefinicoesDoCabecalho::class)->noEcra())
+            ->schema([
+                TextInput::make('nome')
+                    ->label('Nome da empresa')
+                    ->placeholder(fn (): string => $this->nomeDoSistema())
+                    ->helperText('Vazio, usa o nome do sistema.')
+                    ->maxLength(120),
+
+                RichEditor::make('subtitulo')
+                    ->label('Subtítulo')
+                    ->toolbarButtons([['bold', 'italic', 'underline'], ['undo', 'redo']])
+                    ->helperText('Endereço, NUIT ou contacto. Opcional, até 3 linhas.')
+                    ->rules([fn (RichEditor $component): Closure => function (string $attribute, mixed $value, Closure $fail) use ($component): void {
+                        if (count(Subtitulo::linhas(self::htmlDoEditor($component, $value))) > Subtitulo::MAXIMO_DE_LINHAS) {
+                            $fail('O subtítulo tem mais de 3 linhas. Junte ou apague linhas.');
+                        }
+                    }]),
+
+                Radio::make('logotipo')
+                    ->label('Logótipo')
+                    ->options([
+                        DefinicoesDoCabecalho::DO_SISTEMA => 'Do sistema',
+                        DefinicoesDoCabecalho::OUTRO => 'Outro logótipo',
+                        DefinicoesDoCabecalho::NENHUM => 'Sem logótipo',
+                    ])
+                    ->descriptions(fn (): array => [
+                        DefinicoesDoCabecalho::DO_SISTEMA => $this->miniaturaDoSistema(),
+                        DefinicoesDoCabecalho::OUTRO => 'Carregar um ficheiro.',
+                        DefinicoesDoCabecalho::NENHUM => 'Só o nome.',
+                    ])
+                    ->inline()
+                    ->default(DefinicoesDoCabecalho::DO_SISTEMA)
+                    ->required()
+                    ->live(),
+
+                FileUpload::make('ficheiro')
+                    ->label('Ficheiro do logótipo')
+                    ->image()
+                    ->acceptedFileTypes(['image/png', 'image/jpeg'])
+                    ->maxSize(1024)
+                    ->disk(fn (): string => DefinicoesDoCabecalho::disco())
+                    ->directory(fn (): string => app(DefinicoesDoCabecalho::class)->pasta(DefinicoesDoCabecalho::empresaActual()))
+                    ->visibility('private')
+                    ->helperText('PNG ou JPG, até 1 MB. Entra no PDF e no Excel.')
+                    ->visible(fn (Get $get): bool => $get('logotipo') === DefinicoesDoCabecalho::OUTRO)
+                    ->required(fn (Get $get): bool => $get('logotipo') === DefinicoesDoCabecalho::OUTRO),
+
+                Text::make('O logótipo do sistema é SVG: entra no PDF; no Excel fica só o nome. Para o Excel, carregue um PNG ou JPG.')
+                    ->color('warning')
+                    ->visible(fn (Get $get): bool => $get('logotipo') === DefinicoesDoCabecalho::DO_SISTEMA && $this->logotipoDoSistema()?->ehSvg() === true),
+
+                Text::make('O sistema não tem logótipo: os documentos saem só com o nome.')
+                    ->color('gray')
+                    ->visible(fn (Get $get): bool => $get('logotipo') === DefinicoesDoCabecalho::DO_SISTEMA && $this->logotipoDoSistema() === null),
+            ]);
+    }
+
+    /**
+     * O estado do editor em HTML: enquanto se escreve, o Filament guarda-o
+     * como documento. O normalizador do documento so existe nas versoes mais
+     * novas do Filament 5.
+     */
+    private static function htmlDoEditor(RichEditor $editor, mixed $valor): ?string
+    {
+        if (is_array($valor)) {
+            $documento = class_exists(RichEditorDocumentNormalizer::class) ? app(RichEditorDocumentNormalizer::class)($valor) : $valor;
+
+            return $editor->getTipTapEditor()->setContent($documento)->getHTML();
+        }
+
+        return is_string($valor) ? $valor : null;
+    }
+
+    private function nomeDoSistema(): string
+    {
+        $ligador = app(CabecalhoDosDocumentos::class);
+        $empresa = DefinicoesDoCabecalho::empresaActual();
+
+        return $ligador instanceof CabecalhoSimples ? $ligador->nomeDoSistema($empresa) : $ligador->nome($empresa);
+    }
+
+    private function logotipoDoSistema(): ?Logotipo
+    {
+        return ($this->logotipoDoSistema ??= [app(DefinicoesDoCabecalho::class)->logotipoDoSistema()])[0];
+    }
+
+    /** O logotipo do sistema em ponto pequeno, num fundo branco como o papel. */
+    private function miniaturaDoSistema(): string|HtmlString
+    {
+        $logotipo = $this->logotipoDoSistema();
+
+        if ($logotipo === null) {
+            return 'O sistema não tem logótipo.';
+        }
+
+        if (strlen($logotipo->conteudo) > 300 * 1024) {
+            return 'O logótipo do painel.';
+        }
+
+        return new HtmlString('<span style="display:inline-block;margin-top:4px;padding:3px 6px;background:#fff;border-radius:4px;line-height:0"><img src="'.e($logotipo->paraPdf()).'" alt="Logótipo do sistema" style="height:16px;width:auto"></span>');
     }
 
     /** @return list<Component> */

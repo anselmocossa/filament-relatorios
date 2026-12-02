@@ -456,6 +456,36 @@ class ReportsPlugin implements Plugin
         return $this->definir('textos.empresa', $label);
     }
 
+    /** O nome no cabecalho do PDF e do Excel, quando a empresa nao grava outro. */
+    public function companyName(?string $name): static
+    {
+        return $this->definir('cabecalho.nome', $name);
+    }
+
+    /**
+     * O subtitulo do cabecalho (endereco, NUIT, contacto): texto com uma linha
+     * por quebra, ou HTML com <b>, <i> e <u>. Ate 3 linhas.
+     */
+    public function companySubtitle(?string $subtitle): static
+    {
+        return $this->definir('cabecalho.subtitulo', $subtitle);
+    }
+
+    /**
+     * O logotipo «do sistema»: endereco ou caminho de uma imagem da pasta
+     * public. null usa o do painel (brandLogo); false tira o logotipo.
+     */
+    public function companyLogo(string|false|null $logo): static
+    {
+        return $this->definir('cabecalho.logotipo', $logo);
+    }
+
+    /** Mostra ou esconde a seccao «Cabeçalho dos documentos» do ecra Definicoes. */
+    public function headerSettings(bool $condition = true): static
+    {
+        return $this->definir('cabecalho.no_ecra', $condition);
+    }
+
     public function register(Panel $panel): void
     {
         if (! $this->enabled) {

@@ -4,6 +4,48 @@ All notable changes to `filament-reports` are documented in this file, in the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-02
+
+Each company sets the header of its PDF and Excel documents: the name, a subtitle and the logo.
+The logo is the panel's own by default.
+
+### Added
+- A "Cabeçalho dos documentos" section on the **Definições dos relatórios** screen, saved per
+  tenant:
+  - the company name (empty: the name of the system);
+  - a subtitle in a small rich editor (bold, italic, underline, undo and redo), up to 3 lines, for
+    the address, tax number or contact. Anything else is stripped before it is saved;
+  - the logo: the system's (the panel `brandLogo`), another one uploaded as PNG or JPG up to
+    1 MB, or none. The screen shows the system logo, warns when it is an SVG and says when the
+    panel has none.
+- The default header (`CabecalhoSimples`) reads, in this order: what the company saved, then the
+  plugin, then the tenant name and the panel logo.
+- Excel: the logo in A1, the name and the title beside it, and one row per subtitle line (bold,
+  italic and underline kept) before the data. A wide logo widens column A instead of covering
+  the name.
+- Plugin methods `companyName()`, `companySubtitle()`, `companyLogo()` (a path or URL in `public`,
+  `null` for the panel logo, `false` for none) and `headerSettings()` (show or hide the section),
+  and the matching `cabecalho` block in `config/reports.php`.
+- Migration `acrescentar_cabecalho_as_definicoes_dos_relatorios`: a nullable `cabecalho` JSON
+  column on `definicoes_de_relatorios`.
+- README: a "Document header" section, and new screenshots of the PDF, the Excel and the screen.
+
+### Changed
+- `CabecalhoDosDocumentos::subtitulo()` may return `string|Htmlable|null`. A string is still
+  escaped in the PDF; an `Htmlable` is printed as it is. Existing bindings that return `?string`
+  keep working.
+- The **Guardar** button of the settings screen shows when only the header section is there
+  (automatic sources turned off by the programmer).
+
+### Upgrading
+- Publish and run the new migration:
+  `php artisan vendor:publish --tag="reports-migrations"` and `php artisan migrate`. Migrations
+  you already have are not published again.
+- An SVG logo goes into the PDF only. Excel takes PNG, JPG, GIF and WebP, so with an SVG panel
+  logo the Excel shows the name alone; upload a PNG or JPG on the screen to have it there too.
+- A project with its own `CabecalhoDosDocumentos` binding keeps it, and the section stays hidden
+  (it only shows with the default binding).
+
 ## [1.1.0] - 2026-12-02
 
 Everything is now configured on the plugin, as in the other Filament plugins.
@@ -178,6 +220,7 @@ Tried on a second project (the Filament demo: SQLite, Filament 5.6, Laravel 12).
   defined": in the preview the columns are chosen in the form and the table has no manager; the
   saved report keeps it.
 
+[1.2.0]: https://github.com/anselmocossa/filament-reports/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/anselmocossa/filament-reports/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/anselmocossa/filament-reports/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/anselmocossa/filament-reports/compare/v0.2.1...v0.3.0

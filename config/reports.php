@@ -63,6 +63,25 @@ return [
         'RegraDeAprovacao' => null,
     ],
 
+    /*
+    | O cabecalho do PDF e do Excel (ligador CabecalhoSimples). O que a empresa
+    | grava no ecra Definicoes dos relatorios ganha a isto.
+    |
+    |   nome       vazio: o nome da empresa (ligador Empresa; numa so, app.name)
+    |   subtitulo  texto (uma linha por quebra) ou HTML com <b>, <i> e <u>;
+    |              ate 3 linhas
+    |   logotipo   endereco ou caminho de uma imagem da pasta public;
+    |              null: o logotipo do painel (brandLogo); false: sem logotipo
+    |   no_ecra    false esconde a seccao do ecra Definicoes
+    */
+
+    'cabecalho' => [
+        'nome' => null,
+        'subtitulo' => null,
+        'logotipo' => null,
+        'no_ecra' => true,
+    ],
+
     /* O id da empresa quando o projecto so tem uma. */
 
     'empresa_unica' => '00000000-0000-0000-0000-000000000000',

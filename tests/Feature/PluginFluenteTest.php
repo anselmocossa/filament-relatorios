@@ -38,6 +38,10 @@ it('cada metodo do plugin sobrepoe a configuracao', function (): void {
         ->userModel(Utilizador::class)
         ->singleTenantId('11111111-1111-1111-1111-111111111111')
         ->tenantLabel('escola')
+        ->companyName('Loja Central')
+        ->companySubtitle("Av. 25 de Setembro\nNUIT 400 123 456")
+        ->companyLogo('images/logo.png')
+        ->headerSettings(false)
         ->superAdminRole('dono')
         ->permissions(viewCenter: 'View:Reports', manage: 'Manage:Reports', settings: 'View:ReportSettings'));
 
@@ -54,6 +58,12 @@ it('cada metodo do plugin sobrepoe a configuracao', function (): void {
         ->and(config('reports.utilizador'))->toBe(Utilizador::class)
         ->and(config('reports.empresa_unica'))->toBe('11111111-1111-1111-1111-111111111111')
         ->and(config('reports.textos.empresa'))->toBe('escola')
+        ->and(config('reports.cabecalho'))->toBe([
+            'nome' => 'Loja Central',
+            'subtitulo' => "Av. 25 de Setembro\nNUIT 400 123 456",
+            'logotipo' => 'images/logo.png',
+            'no_ecra' => false,
+        ])
         ->and(config('reports.permissoes'))->toBe([
             'pode_tudo' => 'dono',
             'ver_centro' => 'View:Reports',
@@ -142,6 +152,12 @@ it('o menu aceita closures, avaliadas quando o menu se monta', function (): void
 
     expect(CentroDeRelatorios::shouldRegisterNavigation())->toBeTrue()
         ->and(CentroDeRelatorios::getNavigationGroup())->toBe('Grupo ligado');
+});
+
+it('companyLogo(false) tira o logotipo do sistema', function (): void {
+    painelCom(ReportsPlugin::make()->companyLogo(false));
+
+    expect(config('reports.cabecalho.logotipo'))->toBeFalse();
 });
 
 it('get devolve o plugin do painel actual', function (): void {
