@@ -9,9 +9,11 @@ use Filament\Pages\Page;
 use Filament\Reports\Acesso;
 use Filament\Reports\Pages\Relatorios\AssistenteDeRelatorio;
 use Filament\Reports\Pages\Relatorios\Centro\TabelaDoCentro;
+use Filament\Reports\ReportsPlugin;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Support\Htmlable;
+use UnitEnum;
 
 /**
  * O centro de relatorios: a lista "Os meus" e "Da escola", porta unica para o
@@ -35,6 +37,40 @@ class CentroDeRelatorios extends Page
     public function getTitle(): string|Htmlable
     {
         return 'Centro de relatórios';
+    }
+
+    /**
+     * O menu vem do plugin do painel (registerNavigation(), navigationGroup()...).
+     * Uma subclasse que ligue o menu pelas propriedades estaticas continua a ir.
+     */
+    public static function shouldRegisterNavigation(): bool
+    {
+        return (ReportsPlugin::current()?->shouldRegisterNavigation() ?? false) || parent::shouldRegisterNavigation();
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return ReportsPlugin::current()?->getNavigationLabel() ?? static::$navigationLabel ?? 'Relatórios';
+    }
+
+    public static function getNavigationIcon(): string|\BackedEnum|Htmlable|null
+    {
+        return ReportsPlugin::current()?->getNavigationIcon() ?? parent::getNavigationIcon();
+    }
+
+    public static function getActiveNavigationIcon(): string|\BackedEnum|Htmlable|null
+    {
+        return ReportsPlugin::current()?->getActiveNavigationIcon() ?? parent::getActiveNavigationIcon();
+    }
+
+    public static function getNavigationGroup(): string|UnitEnum|null
+    {
+        return ReportsPlugin::current()?->getNavigationGroup() ?? parent::getNavigationGroup();
+    }
+
+    public static function getNavigationSort(): ?int
+    {
+        return ReportsPlugin::current()?->getNavigationSort() ?? parent::getNavigationSort();
     }
 
     /** @return array<string|int, string> */

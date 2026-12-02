@@ -4,6 +4,35 @@ All notable changes to `filament-reports` are documented in this file, in the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-02
+
+Everything is now configured on the plugin, as in the other Filament plugins.
+
+### Added
+- Methods on `ReportsPlugin::make()` for every setting of `config/reports.php`: `sources()`,
+  `autoSources()`, `includeModels()`, `excludeModels()`, `hiddenColumns()`, the bindings
+  (`tenant()`, `modules()`, `files()`, `documentHeader()`, `periods()`, `approvalRule()`),
+  `permissions()`, `superAdminRole()`, `exportsDisk()`, `exportsFolder()`, `keepRuns()`,
+  `rowsPerBlock()`, `chartFont()`, `timezone()`, `userModel()`, `singleTenantId()` and
+  `tenantLabel()`. A method wins over the config key; what is not set keeps the config value. The
+  values reach the scheduled commands and the queued exports too.
+- `hiddenColumns()` adds to the configured hidden columns and never removes them, so `password`
+  and the other defaults stay hidden.
+- A binding passed to the plugin must implement its contract (`InvalidArgumentException`
+  otherwise) and replaces one that was already resolved.
+- Navigation: `registerNavigation()`, `navigationLabel()`, `navigationIcon()`,
+  `activeNavigationIcon()`, `navigationGroup()` and `navigationSort()`, read per panel. The report
+  centre stays out of the menu unless you turn it on.
+- `ReportsPlugin::get()`, `ReportsPlugin::current()`, `enabled()` and `isEnabled()`.
+- English names for replacing the screens: `centerPage()`, `wizardPage()`, `reportPage()`,
+  `settingsPage()` and `resource()`.
+- README: a "Configuring the plugin" section, and screenshots of the PDF and the Excel a
+  dashboard exports.
+
+### Deprecated
+- `centro()`, `assistente()`, `ver()`, `definicoes()` and `recurso()` on the plugin. They still
+  work and will be removed in 2.0.
+
 ## [1.0.0] - 2026-12-02
 
 First stable release. From here on the public names (package, namespace, plugin class, config
@@ -149,6 +178,7 @@ Tried on a second project (the Filament demo: SQLite, Filament 5.6, Laravel 12).
   defined": in the preview the columns are chosen in the form and the table has no manager; the
   saved report keeps it.
 
+[1.1.0]: https://github.com/anselmocossa/filament-reports/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/anselmocossa/filament-reports/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/anselmocossa/filament-reports/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/anselmocossa/filament-reports/compare/v0.2.0...v0.2.1

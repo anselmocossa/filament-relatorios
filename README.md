@@ -30,6 +30,12 @@ It started as the report centre of a school management product and runs in produ
 ![A dashboard with several blocks](art/dashboard.png)
 *A dashboard ("Painel") mixing number, line, donut and bar blocks, and a declared source with an automatic one.*
 
+![PDF export](art/export-pdf.png)
+*The PDF that dashboard exports: the header, the numbers and the charts first, then the values behind each chart.*
+
+![Excel export](art/export-excel.png)
+*The Excel export of the same dashboard, opened in Microsoft Excel: a summary sheet, native Excel charts and one sheet per block with its values.*
+
 ![Report settings](art/settings.png)
 *Per-tenant settings: turn the automatic source on or off, choose which screens take part and which columns stay hidden.*
 
@@ -48,6 +54,7 @@ It started as the report centre of a school management product and runs in produ
 - **Audiences**: private, the whole organisation (anyone with access to the data used), or chosen roles.
 - **Single or multi-tenant**: works with one company or many; every query is scoped to the tenant explicitly.
 - **Databases**: PostgreSQL, SQL Server and SQLite.
+- **Configured on the plugin**: menu, sources, bindings, permissions and exports through methods on `ReportsPlugin::make()`, or in `config/reports.php`.
 - **Bindings**: six small contracts for what changes from project to project (tenant, modules, files, document header, periods, approval rule), each with a default that works out of the box.
 
 ## Requirements
@@ -90,7 +97,7 @@ public function panel(Panel $panel): Panel
 }
 ```
 
-The report centre is now at `/reports` in that panel.
+The report centre is now at `/reports` in that panel. To put it in the navigation menu and adjust the rest, see [Configuring the plugin](#configuring-the-plugin).
 
 ### Scheduler and queue
 
@@ -105,6 +112,63 @@ Schedule::command('reports:prune-runs')->daily();
 
 `reports:run-schedules` sends the scheduled reports that are due. `reports:prune-runs` deletes old export runs, keeping the last `corridas_guardadas` per report. Exports run as queued jobs, so keep a worker running (`php artisan queue:work`).
 
+## Configuring the plugin
+
+Everything can be set on the plugin itself, in the panel provider:
+
+```php
+use App\Filament\Reports\OrdersSource;
+use App\Models\Employee;
+use App\Reports\CompanyLetterhead;
+use Filament\Reports\ReportsPlugin;
+
+->plugin(
+    ReportsPlugin::make()
+        // Navigation (off by default)
+        ->registerNavigation()
+        ->navigationLabel('Reports')
+        ->navigationIcon('heroicon-o-chart-bar-square')
+        ->navigationGroup('Analytics')
+        ->navigationSort(5)
+
+        // Data sources
+        ->sources([OrdersSource::class])
+        ->excludeModels([App\Models\User::class])
+        ->hiddenColumns(['salary'], Employee::class)
+
+        // Bindings, permissions and exports
+        ->documentHeader(CompanyLetterhead::class)
+        ->permissions(viewCenter: 'View:Reports', manage: 'Manage:Reports')
+        ->exportsDisk('s3')
+        ->timezone('Africa/Maputo')
+)
+```
+
+A method wins over the same key in `config/reports.php`, and anything you do not set keeps the config value, so both styles work together. Navigation is read per panel. The other options are application-wide, because the scheduled commands and the queued exports read them outside any panel: set them on one panel only.
+
+| Method | Config key | Purpose |
+|---|---|---|
+| `registerNavigation(bool\|Closure $condition = true)` | n/a | Show the report centre in the navigation menu (default: hidden) |
+| `navigationLabel()`, `navigationIcon()`, `activeNavigationIcon()`, `navigationGroup()`, `navigationSort()` | n/a | The menu item; each accepts a value or a `Closure` |
+| `enabled(bool $condition = true)` | n/a | `false` registers nothing in the panel |
+| `sources(array $sources)` | `dominios` | Declared sources |
+| `autoSources(bool $condition = true)` | `fonte_automatica.ligada` | Turn automatic sources on or off |
+| `includeModels(array $models)` | `fonte_automatica.modelos.incluir` | Only these models or resources become sources |
+| `excludeModels(array $models)` | `fonte_automatica.modelos.excluir` | These models or resources never become sources |
+| `hiddenColumns(array $columns, ?string $model = null)` | `fonte_automatica.colunas_escondidas` | Columns that never reach a report, for every model or for one. They are **added** to the config list, so `password` and the other defaults always stay hidden |
+| `tenant()`, `modules()`, `files()`, `documentHeader()`, `periods()`, `approvalRule()` | `ligadores.*` | Replace a [binding](#bindings); the class must implement the binding's contract |
+| `permissions(?string $viewCenter, ?string $manage, ?string $settings)` | `permissoes.*` | Permission names; only the ones you pass change |
+| `superAdminRole(string $role)` | `permissoes.pode_tudo` | The role that sees and manages everything |
+| `exportsDisk(string $disk)`, `exportsFolder(string $folder)` | `disco`, `pasta` | Where exports are stored |
+| `keepRuns(int $runs)` | `corridas_guardadas` | Export runs kept per report |
+| `rowsPerBlock(int $rows)` | `linhas_por_bloco` | Row ceiling a table block shows at once |
+| `chartFont(string $path)` | `letra_dos_graficos` | TrueType font for charts in PDF |
+| `timezone(string $timezone)` | `fuso` | Time zone of report dates |
+| `userModel(string $model)` | `utilizador` | User model for authors and recipients |
+| `singleTenantId(string $id)` | `empresa_unica` | Tenant id when the project has a single company |
+| `tenantLabel(string $label)` | `textos.empresa` | The word for "company" in the interface (a school, a shop) |
+| `centerPage()`, `wizardPage()`, `reportPage()`, `settingsPage()`, `resource()` | n/a | Replace a page or the resource, see [Customization](#customization) |
+
 ## Data sources
 
 ### Automatic sources
@@ -118,7 +182,7 @@ Out of the box, every resource in the panel with a list page is a source:
 
 Columns computed only on screen, `$hidden` attributes, JSON and binary columns are left out, and so are resources that come from other packages unless you list them in `modelos.incluir`. A declared source that also implements `Filament\Reports\Motor\TemModelo` and returns the same model replaces the automatic one.
 
-You set the ceiling in `config/reports.php`:
+You set the ceiling in `config/reports.php`, or with `autoSources()`, `includeModels()`, `excludeModels()` and `hiddenColumns()` on the plugin:
 
 ```php
 'fonte_automatica' => [
@@ -238,18 +302,23 @@ Use `Filament\Reports\Sql\Dialecto::truncarData()` for date grouping: it writes 
 
 ## Bindings
 
-Everything the centre asks your project goes through a binding in `Filament\Reports\Ligadores`. Each has a default; to replace one, point its key in `reports.ligadores` to your class.
+Everything the centre asks your project goes through a binding in `Filament\Reports\Ligadores`. Each has a default; to replace one, pass your class to the plugin method or point its key in `reports.ligadores` to it.
 
-| Binding | What it answers | Default |
-|---|---|---|
-| `Empresa` | Current tenant, tenant scoping and filling | A single company (`EmpresaUnica`) |
-| `Modulos` | Whether a source's module is on | Every module on |
-| `Ficheiros` | Disk and folder for exported files | `reports.disco`, one folder per tenant |
-| `CabecalhoDosDocumentos` | Name, subtitle and logo on PDF and Excel | The application name |
-| `Periodos` | Periods of your own (a school year, a fiscal year) | None beyond the built-in ones |
-| `RegraDeAprovacao` | The "pass rate" measure | None (the measure is not offered) |
+| Binding | Plugin method | What it answers | Default |
+|---|---|---|---|
+| `Empresa` | `tenant()` | Current tenant, tenant scoping and filling | A single company (`EmpresaUnica`) |
+| `Modulos` | `modules()` | Whether a source's module is on | Every module on |
+| `Ficheiros` | `files()` | Disk and folder for exported files | `reports.disco`, one folder per tenant |
+| `CabecalhoDosDocumentos` | `documentHeader()` | Name, subtitle and logo on PDF and Excel | The application name |
+| `Periodos` | `periods()` | Periods of your own (a school year, a fiscal year) | None beyond the built-in ones |
+| `RegraDeAprovacao` | `approvalRule()` | The "pass rate" measure | None (the measure is not offered) |
 
 ```php
+ReportsPlugin::make()
+    ->tenant(App\Reports\CurrentTeam::class)
+    ->documentHeader(App\Reports\CompanyLetterhead::class);
+
+// or in config/reports.php
 'ligadores' => [
     'Empresa' => App\Reports\CurrentTeam::class,
     'CabecalhoDosDocumentos' => App\Reports\CompanyLetterhead::class,
@@ -265,22 +334,22 @@ Everything the centre asks your project goes through a binding in `Filament\Repo
 | `View:DefinicoesDosRelatorios` | Open the report settings |
 | Role `super_admin` | Sees and manages everything |
 
-Declared sources ask for their own permission (`permissao()`); automatic sources follow the resource's `canViewAny()`. All names can be changed in `reports.permissoes`, so they fit Filament Shield or any naming you already use.
+Declared sources ask for their own permission (`permissao()`); automatic sources follow the resource's `canViewAny()`. All names can be changed with `permissions()` and `superAdminRole()` on the plugin, or in `reports.permissoes`, so they fit Filament Shield or any naming you already use.
 
 ## Configuration
 
-The published `config/reports.php` also holds:
+The published `config/reports.php` also holds these keys. Each one has a plugin method that overrides it (see [Configuring the plugin](#configuring-the-plugin)):
 
-| Key | Default | Purpose |
-|---|---|---|
-| `empresa_unica` | a fixed UUID | Tenant id when the project has a single company |
-| `utilizador` | the auth model | User model for authors and recipients |
-| `fuso` | `app.timezone` | Time zone of report dates |
-| `disco`, `pasta` | default disk, `reports` | Where exports are stored |
-| `textos.empresa` | `empresa` | The word for "company" in the interface (a school, a shop) |
-| `corridas_guardadas` | `30` | Export runs kept per report |
-| `linhas_por_bloco` | `50` | Row ceiling a table block shows at once |
-| `letra_dos_graficos` | dompdf's | TrueType font for charts in PDF |
+| Key | Plugin method | Default | Purpose |
+|---|---|---|---|
+| `empresa_unica` | `singleTenantId()` | a fixed UUID | Tenant id when the project has a single company |
+| `utilizador` | `userModel()` | the auth model | User model for authors and recipients |
+| `fuso` | `timezone()` | `app.timezone` | Time zone of report dates |
+| `disco`, `pasta` | `exportsDisk()`, `exportsFolder()` | default disk, `reports` | Where exports are stored |
+| `textos.empresa` | `tenantLabel()` | `empresa` | The word for "company" in the interface (a school, a shop) |
+| `corridas_guardadas` | `keepRuns()` | `30` | Export runs kept per report |
+| `linhas_por_bloco` | `rowsPerBlock()` | `50` | Row ceiling a table block shows at once |
+| `letra_dos_graficos` | `chartFont()` | dompdf's | TrueType font for charts in PDF |
 
 ## Customization
 
@@ -288,12 +357,14 @@ Every page and the resource can be replaced by a subclass of your own:
 
 ```php
 ReportsPlugin::make()
-    ->centro(App\Filament\Pages\MyReportCentre::class)
-    ->assistente(App\Filament\Pages\MyReportWizard::class)
-    ->ver(App\Filament\Pages\MyReportPage::class)
-    ->definicoes(App\Filament\Pages\MyReportSettings::class)
-    ->recurso(App\Filament\Resources\MyReportResource::class);
+    ->centerPage(App\Filament\Pages\MyReportCentre::class)
+    ->wizardPage(App\Filament\Pages\MyReportWizard::class)
+    ->reportPage(App\Filament\Pages\MyReportPage::class)
+    ->settingsPage(App\Filament\Pages\MyReportSettings::class)
+    ->resource(App\Filament\Resources\MyReportResource::class);
 ```
+
+The subclass keeps the route and the Shield permission of the page it replaces. The Portuguese names of these methods from 1.0 (`centro()`, `assistente()`, `ver()`, `definicoes()`, `recurso()`) still work and are deprecated; they will be removed in 2.0.
 
 ## Localization
 
