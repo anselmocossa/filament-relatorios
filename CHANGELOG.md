@@ -4,6 +4,38 @@ All notable changes to `filament-reports` are documented in this file, in the
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-04
+
+Fixes found while setting up the first reports of a project on SQL Server whose user table has
+no `name` column.
+
+### Fixed
+- The report center no longer fails with a 500 when the user model has no `name` column (for
+  example a `nome` column with a `name` accessor). The author filter now reads each author through
+  the model instead of ordering and plucking `name` in SQL.
+- The PDF export no longer runs out of memory on long tables. Each table in the PDF stops at
+  `reports.linhas_no_pdf` rows (250 by default) and says that the full list is in the Excel
+  export, which keeps every row. A wide table cost dompdf about half a megabyte per row, so a
+  thousand rows went past 1 GB.
+- Charts with more than one series in the PDF (a line per series, mixed bar and line) carry a
+  legend above the plot, so the colours can be told apart on paper.
+- Pie, donut and series legends in the PDF show labels up to 34 characters instead of cutting
+  them at 18.
+- A report without an author (a seeded one, for example) no longer prints "Autor: sem dados" in
+  the PDF header: the line is left out.
+
+### Added
+- `pdfRows(int $rows)` on the plugin and the matching `linhas_no_pdf` key in
+  `config/reports.php`.
+
+### Upgrading
+- Nothing to run. A published `config/reports.php` without `linhas_no_pdf` gets the 250-row
+  default; add the key or call `pdfRows()` to change it.
+- A published PDF view (`resources/views/vendor/reports/pdf/relatorio.blade.php`) keeps working
+  but misses the truncation note and the optional author line: copy them from the package view.
+- Keep the document logo small. A panel logo of thousands of pixels made dompdf spend hundreds of
+  megabytes decoding it; point `companyLogo()` to a PNG of a few hundred pixels.
+
 ## [1.2.0] - 2026-12-02
 
 Each company sets the header of its PDF and Excel documents: the name, a subtitle and the logo.

@@ -30,6 +30,9 @@ class ImagemDoGrafico
 
     private const ROTULO_MAX = 18;
 
+    /** As legendas têm a linha toda: cortam mais tarde que os rótulos dos eixos. */
+    private const ROTULO_LEGENDA_MAX = 34;
+
     /** Acima disto os rótulos de categoria mostram-se um em cada N. */
     private const MAX_ROTULOS_VISIVEIS = 30;
 
@@ -391,7 +394,7 @@ class ImagemDoGrafico
 
         // Queijo e legenda centrados como um grupo na largura da imagem.
         $larguraLegenda = max(array_map(
-            fn (string $r): int => $this->larguraTexto($ctx, $this->cortarRotulo($r).'   100,0 %', $tam),
+            fn (string $r): int => $this->larguraTexto($ctx, $this->cortarRotulo($r, self::ROTULO_LEGENDA_MAX).'   100,0 %', $tam),
             $dados['rotulos'],
         )) + (int) round($this->alturaLetra($ctx, $tam) * 1.1) + 14 * $e;
         $grupo = $diam + 48 * $e + $larguraLegenda;
@@ -427,7 +430,7 @@ class ImagemDoGrafico
             $pct = number_format(100 * $valor / $total, 1, ',', '').' %';
             $cor = $ctx['cores'][$i % count($ctx['cores'])];
             imagefilledrectangle($ctx['img'], $lx, $ly, $lx + $caixa, $ly + $caixa, $cor);
-            $this->escrever($ctx, $this->cortarRotulo($rotulo).'   '.$pct, $lx + $caixa + 14 * $e, $ly + $caixa - (int) round($caixa * 0.12), $tam, $ctx['texto']);
+            $this->escrever($ctx, $this->cortarRotulo($rotulo, self::ROTULO_LEGENDA_MAX).'   '.$pct, $lx + $caixa + 14 * $e, $ly + $caixa - (int) round($caixa * 0.12), $tam, $ctx['texto']);
             $ly += $linha;
         }
     }
@@ -452,7 +455,7 @@ class ImagemDoGrafico
         $larguraMarcas = max(array_map(fn (float $m): int => $this->larguraTexto($ctx, self::abreviar($m), $letraEixo), $marcas));
         $rodape = $dados['legenda'] !== null ? $this->alturaLetra($ctx, self::LETRA_RODAPE * $e) + 16 * $e : 0;
 
-        $topo = 14 * $e + (int) ($alturaEixo / 2);
+        $topo = 14 * $e + (int) ($alturaEixo / 2) + $this->legendaDeSeries($ctx, $dados['series']);
         $direita = 28 * $e;
         $inclinar = false;
 
@@ -482,6 +485,64 @@ class ImagemDoGrafico
         ];
 
         return [$plot, $min, $max, $marcas];
+    }
+
+    /**
+     * Com mais de uma série (linhas por série, misto), desenha a legenda por
+     * cima do gráfico, centrada, e quebra a fila quando não cabe: no papel as
+     * cores sozinhas não dizem qual é a série. Devolve a altura que ocupou.
+     *
+     * @param  array<string, mixed>  $ctx
+     * @param  list<array{nome: string, valores: list<float>}>  $series
+     */
+    private function legendaDeSeries(array $ctx, array $series): int
+    {
+        if (count($series) < 2) {
+            return 0;
+        }
+
+        $e = $ctx['e'];
+        $tam = self::LETRA_LEGENDA * $e;
+        $alturaLetra = $this->alturaLetra($ctx, $tam);
+        $caixa = (int) round($alturaLetra * 1.1);
+        $folga = 14 * $e;
+        $entre = 40 * $e;
+        $linha = (int) round($alturaLetra * 1.9);
+        $util = $ctx['w'] - 48 * $e;
+
+        /** @var list<list<array{0: int, 1: string, 2: int}>> $filas */
+        $filas = [[]];
+        $larguras = [0];
+        foreach ($series as $s => $serie) {
+            $nome = $this->cortarRotulo($serie['nome'], self::ROTULO_LEGENDA_MAX);
+            $largura = $caixa + $folga + $this->larguraTexto($ctx, $nome, $tam);
+            $f = count($filas) - 1;
+            $ocupada = $filas[$f] === [] ? $largura : $larguras[$f] + $entre + $largura;
+
+            if ($filas[$f] !== [] && $ocupada > $util) {
+                $filas[] = [];
+                $larguras[] = 0;
+                $f++;
+                $ocupada = $largura;
+            }
+
+            $filas[$f][] = [$s, $nome, $largura];
+            $larguras[$f] = $ocupada;
+        }
+
+        $y = 14 * $e;
+        foreach ($filas as $f => $itens) {
+            $x = (int) round(($ctx['w'] - $larguras[$f]) / 2);
+            foreach ($itens as [$s, $nome, $largura]) {
+                $cor = $ctx['cores'][$s % count($ctx['cores'])];
+                imagefilledrectangle($ctx['img'], $x, $y, $x + $caixa, $y + $caixa, $cor);
+                $this->escrever($ctx, $nome, $x + $caixa + $folga, $y + $caixa - (int) round($caixa * 0.12), $tam, $ctx['texto']);
+                $x += $largura + $entre;
+            }
+            $y += $linha;
+        }
+
+        return count($filas) * $linha + 6 * $e;
     }
 
     /**
@@ -723,13 +784,13 @@ class ImagemDoGrafico
         return true;
     }
 
-    private function cortarRotulo(string $rotulo): string
+    private function cortarRotulo(string $rotulo, int $maximo = self::ROTULO_MAX): string
     {
-        if (mb_strlen($rotulo) <= self::ROTULO_MAX) {
+        if (mb_strlen($rotulo) <= $maximo) {
             return $rotulo;
         }
 
-        return mb_substr($rotulo, 0, self::ROTULO_MAX - 1).'…';
+        return mb_substr($rotulo, 0, $maximo - 1).'…';
     }
 
     private function sanitizar(string $texto): string

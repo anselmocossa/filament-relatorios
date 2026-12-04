@@ -425,6 +425,12 @@ class ReportsPlugin implements Plugin
         return $this->definir('linhas_por_bloco', $rows);
     }
 
+    /** Tecto de linhas de cada tabela no PDF; o Excel leva todas. */
+    public function pdfRows(int $rows): static
+    {
+        return $this->definir('linhas_no_pdf', $rows);
+    }
+
     /** Ficheiro TTF da letra dos graficos do PDF. */
     public function chartFont(string $path): static
     {

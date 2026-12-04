@@ -70,7 +70,9 @@
         <td width="40%" class="doc text-right">
             <h1>{{ $relatorio['nome'] }}</h1>
             <div class="meta">Gerado em {{ $relatorio['gerado_em'] }}</div>
-            <div class="meta">Autor: {{ $relatorio['autor'] }}</div>
+            @if (filled($relatorio['autor']))
+                <div class="meta">Autor: {{ $relatorio['autor'] }}</div>
+            @endif
         </td>
     </tr>
 </table>
@@ -144,6 +146,10 @@
 
                 @if(($bloco['tipo'] ?? null) === 'grafico')
                     <p class="nota">Valores do gráfico</p>
+                @endif
+
+                @if($bloco['cortado'] ?? false)
+                    <p class="nota">Primeiras {{ $numero(count($linhas)) }} linhas. A lista completa está na exportação em Excel.</p>
                 @endif
 
                 <table class="dados">

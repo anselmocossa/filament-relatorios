@@ -41,6 +41,14 @@ final class ServicoDeExportacao
      */
     public const LIMITE_DE_LINHAS = 20000;
 
+    /**
+     * O tecto de linhas de cada tabela no PDF. O dompdf gasta perto de meio
+     * megabyte por linha de uma tabela larga: com mil linhas passa de 1 GB e a
+     * exportacao morre. O PDF leva as primeiras linhas e diz quantas sao no
+     * total; o Excel leva todas. Muda-se em reports.linhas_no_pdf.
+     */
+    public const LIMITE_DO_PDF = 250;
+
     public function __construct(
         private readonly DesenhadorDeBlocos $desenhador,
         private readonly ImagemDoGrafico $graficos,
@@ -65,7 +73,12 @@ final class ServicoDeExportacao
     {
         $empresa = (string) ($relatorio->tenant_id ?? $corrida->tenant_id);
         $cabecalho = app(CabecalhoDosDocumentos::class);
-        $blocos = $this->comImagensDosGraficos($this->blocos($relatorio, $corrida), $relatorio);
+        // Uma linha a mais do que o tecto: chega para saber que a tabela foi cortada
+        // sem desenhar as milhares que o PDF nao vai mostrar.
+        $blocos = $this->comImagensDosGraficos(
+            $this->cortadosParaOPdf($this->blocos($relatorio, $corrida, self::limiteDoPdf() + 1)),
+            $relatorio,
+        );
 
         $pdf = Pdf::loadView('reports::pdf.relatorio', [
             'empresa' => [
@@ -77,7 +90,8 @@ final class ServicoDeExportacao
                 'nome' => $relatorio->nome,
                 'descricao' => $relatorio->descricao,
                 'tipo' => $relatorio->tipo->getLabel(),
-                'autor' => $relatorio->autor?->name ?? 'sem dados',
+                // Relatórios semeados não têm autor: o cabeçalho omite a linha.
+                'autor' => $relatorio->autor?->name,
                 'gerado_em' => Tempo::agora()->format('d/m/Y H:i'),
             ],
             'blocos' => $blocos,
@@ -93,6 +107,34 @@ final class ServicoDeExportacao
         $this->armazenamento->disco()->put($caminho, $pdf->output());
 
         return $caminho;
+    }
+
+    public static function limiteDoPdf(): int
+    {
+        return max(1, (int) config('reports.linhas_no_pdf', self::LIMITE_DO_PDF));
+    }
+
+    /**
+     * As tabelas compridas ficam com as primeiras linhas e levam a marca
+     * `cortado`, para o PDF avisar que a lista completa esta no Excel.
+     *
+     * @param  list<array<string, mixed>>  $blocos
+     * @return list<array<string, mixed>>
+     */
+    private function cortadosParaOPdf(array $blocos): array
+    {
+        $tecto = self::limiteDoPdf();
+
+        return array_map(function (array $bloco) use ($tecto): array {
+            if (($bloco['tipo'] ?? null) !== TipoBlocoRelatorio::Tabela->value || count($bloco['rows'] ?? []) <= $tecto) {
+                return $bloco;
+            }
+
+            $bloco['rows'] = array_slice($bloco['rows'], 0, $tecto);
+            $bloco['cortado'] = true;
+
+            return $bloco;
+        }, $blocos);
     }
 
     /**

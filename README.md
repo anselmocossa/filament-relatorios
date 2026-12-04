@@ -166,6 +166,7 @@ A method wins over the same key in `config/reports.php`, and anything you do not
 | `exportsDisk(string $disk)`, `exportsFolder(string $folder)` | `disco`, `pasta` | Where exports are stored |
 | `keepRuns(int $runs)` | `corridas_guardadas` | Export runs kept per report |
 | `rowsPerBlock(int $rows)` | `linhas_por_bloco` | Row ceiling a table block shows at once |
+| `pdfRows(int $rows)` | `linhas_no_pdf` | Row ceiling of each table in the PDF; the Excel keeps every row |
 | `chartFont(string $path)` | `letra_dos_graficos` | TrueType font for charts in PDF |
 | `timezone(string $timezone)` | `fuso` | Time zone of report dates |
 | `userModel(string $model)` | `utilizador` | User model for authors and recipients |
@@ -387,6 +388,7 @@ The published `config/reports.php` also holds these keys. Each one has a plugin 
 | `textos.empresa` | `tenantLabel()` | `empresa` | The word for "company" in the interface (a school, a shop) |
 | `corridas_guardadas` | `keepRuns()` | `30` | Export runs kept per report |
 | `linhas_por_bloco` | `rowsPerBlock()` | `50` | Row ceiling a table block shows at once |
+| `linhas_no_pdf` | `pdfRows()` | `250` | Row ceiling of each table in the PDF; the Excel keeps every row |
 | `letra_dos_graficos` | `chartFont()` | dompdf's | TrueType font for charts in PDF |
 | `cabecalho.nome`, `cabecalho.subtitulo` | `companyName()`, `companySubtitle()` | `null` | Header name and subtitle when the company saves none |
 | `cabecalho.logotipo` | `companyLogo()` | `null` (the panel logo) | Header logo; `false` for none |

@@ -35,6 +35,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Livewire\Component;
@@ -256,7 +257,13 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
             ->all();
     }
 
-    /** @return array<string, string> */
+    /**
+     * Os autores dos relatorios pelo nome que o modelo da. Le-se o atributo e nao
+     * a coluna: ha projectos sem coluna name (nome e apelido em colunas proprias,
+     * com um acessor getNameAttribute), e ai um ORDER BY name rebentava o centro.
+     *
+     * @return array<string, string>
+     */
     protected function opcoesDeAutor(): array
     {
         $ids = $this->consultaBase()
@@ -264,10 +271,15 @@ class TabelaDoCentro extends Component implements HasActions, HasSchemas, HasTab
             ->distinct()
             ->pluck('criado_por');
 
+        if ($ids->isEmpty()) {
+            return [];
+        }
+
         return Acesso::modeloDoUtilizador()::query()
             ->whereIn('id', $ids)
-            ->orderBy('name')
-            ->pluck('name', 'id')
+            ->get()
+            ->mapWithKeys(fn (Model $autor): array => [(string) $autor->getKey() => (string) ($autor->getAttribute('name') ?? $autor->getKey())])
+            ->sort(fn (string $a, string $b): int => strnatcasecmp($a, $b))
             ->all();
     }
 

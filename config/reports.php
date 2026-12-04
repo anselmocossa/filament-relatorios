@@ -125,6 +125,13 @@ return [
 
     'linhas_por_bloco' => 50,
 
+    /*
+    | Tecto de linhas de cada tabela no PDF (o Excel leva todas). O dompdf gasta
+    | perto de meio megabyte por linha de uma tabela larga.
+    */
+
+    'linhas_no_pdf' => 250,
+
     /* A letra dos graficos do PDF (GD com FreeType). Vazio: a do dompdf. */
 
     'letra_dos_graficos' => null,
