@@ -4,7 +4,7 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-reports.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-reports)
 [![License](https://img.shields.io/packagist/l/anselmocossa/filament-reports.svg?style=flat-square)](LICENSE.md)
 
-<img src="https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/directory-cover.jpg" alt="Filament Reports: revenue and orders dashboard with line and donut charts" class="filament-hidden">
+<img src="https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/directory-cover-screenshot.jpg" alt="Filament Reports: revenue and orders dashboard with line and donut charts" class="filament-hidden">
 
 A report centre for Filament panels. Your users build their own reports in a step-by-step wizard (tables, charts, numbers and text blocks), open them in the panel, export them to PDF and Excel, and schedule them by e-mail. Every resource in your panel can be a data source with no code at all, and you can declare richer sources by hand when you need them.
 
