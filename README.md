@@ -4,6 +4,8 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/anselmocossa/filament-reports.svg?style=flat-square)](https://packagist.org/packages/anselmocossa/filament-reports)
 [![License](https://img.shields.io/packagist/l/anselmocossa/filament-reports.svg?style=flat-square)](LICENSE.md)
 
+<img src="https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/directory-cover.jpg" alt="Filament Reports: revenue and orders dashboard with line and donut charts" class="filament-hidden">
+
 A report centre for Filament panels. Your users build their own reports in a step-by-step wizard (tables, charts, numbers and text blocks), open them in the panel, export them to PDF and Excel, and schedule them by e-mail. Every resource in your panel can be a data source with no code at all, and you can declare richer sources by hand when you need them.
 
 It started as the report centre of a school management product and runs in production there.
@@ -12,34 +14,34 @@ It started as the report centre of a school management product and runs in produ
 
 ## Screenshots
 
-![Report centre](art/report-center.png)
+![Report centre](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/report-center.png)
 *The report centre: every report the user can see, with its data sources, type, audience, author and actions.*
 
-![Choosing the data source](art/wizard-sources.png)
+![Choosing the data source](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/wizard-sources.png)
 *The wizard's source picker. "Fontes da casa" are the sources you declare; below them, every panel resource grouped like the navigation menu (Blog, HR, Shop...), with its column count. Tick fields to add columns.*
 
-![Wizard preview](art/wizard-preview.png)
+![Wizard preview](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/wizard-preview.png)
 *The preview step runs the real query before the report is published.*
 
-![A chart report](art/report.png)
+![A chart report](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/report.png)
 *A published chart, built on the automatic "Expenses" source with no code.*
 
-![Dark mode](art/report-dark.png)
+![Dark mode](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/report-dark.png)
 *The same report in dark mode.*
 
-![A dashboard with several blocks](art/dashboard.png)
+![A dashboard with several blocks](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/dashboard.png)
 *A dashboard ("Painel") mixing number, line, donut and bar blocks, and a declared source with an automatic one.*
 
-![PDF export](art/export-pdf.png)
+![PDF export](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/export-pdf.png)
 *The PDF that dashboard exports: the company header (logo, name and a three-line subtitle), the numbers and the charts first, then the values behind each chart.*
 
-![Excel export](art/export-excel.png)
+![Excel export](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/export-excel.png)
 *The Excel export of the same dashboard, opened in Microsoft Excel: the same header with the logo, a summary sheet, native Excel charts and one sheet per block with its values.*
 
-![Document header settings](art/settings-header.png)
+![Document header settings](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/settings-header.png)
 *Each company sets its document header: the name, a subtitle with bold, italic and underline, and the logo (the system's, another one, or none).*
 
-![Report settings](art/settings.png)
+![Report settings](https://raw.githubusercontent.com/anselmocossa/filament-reports/main/art/settings.png)
 *Per-tenant settings: turn the automatic source on or off, choose which screens take part and which columns stay hidden.*
 
 ## Features
